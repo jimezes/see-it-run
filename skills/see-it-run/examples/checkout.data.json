@@ -1,0 +1,24 @@
+{
+  "project": "sample-shop",
+  "function": "checkout",
+  "language": "python",
+  "file": "checkout.py",
+  "startLine": 16,
+  "endLine": 42,
+  "summary": "Prices a basket, applies a coupon if there is one, adds shipping and saves the order.",
+  "params": [
+    {"name": "user", "type": "str", "note": "customer name"},
+    {"name": "items", "type": "list", "note": "each item has price and qty"},
+    {"name": "code", "type": "str?", "note": "coupon code, or None"}
+  ],
+  "examples": [
+    {"label": "Two items, no coupon", "values": {"user": "Maria", "items": [{"price": 12.5, "qty": 2}, {"price": 8, "qty": 1}], "code": null}},
+    {"label": "Coupon applied", "values": {"user": "Nikos", "items": [{"price": 40, "qty": 2}], "code": "SAVE10"}},
+    {"label": "Bulk price from 10 pieces", "values": {"user": "Lena", "items": [{"price": 3, "qty": 10}], "code": null}},
+    {"label": "Basket below coupon minimum", "values": {"user": "Omar", "items": [{"price": 5, "qty": 2}], "code": "SAVE10"}},
+    {"label": "Coupon lookup fails", "edge": true, "note": "lookup_coupon raises CouponError, so the discount stays 0", "values": {"user": "Tom", "items": [{"price": 30, "qty": 1}], "code": "OLD"}, "overrides": {"lookup": {"mode": "throw", "type": "CouponError", "message": "expired"}}},
+    {"label": "Exactly 50: free shipping", "edge": true, "note": "50 is included by >=", "values": {"user": "Aisha", "items": [{"price": 25, "qty": 2}], "code": null}},
+    {"label": "Quantity 0 is skipped", "edge": true, "note": "the order is still saved, with only shipping to pay", "values": {"user": "Chen", "items": [{"price": 9, "qty": 0}], "code": null}},
+    {"label": "Empty basket", "edge": true, "note": "raises ValueError before anything is saved", "values": {"user": "Zoë", "items": [], "code": null}}
+  ]
+}

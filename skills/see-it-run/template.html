@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__QA_TITLE__</title>
+<style>
+:root{--bg:#eef0ea;--grid:#d3d8cb;--panel:#fff;--soft:#f5f6f2;--ink:#1a1d21;--muted:#5b626c;--line:#d8dad0;--accent:#3451c7;--accent-ink:#fff;
+ --wire:#7f8779;--edge:#7c8375;--live:#08704d;--now:#b85c00;--bad:#bb2d1b;--good:#08704d;--step:#5d6672;--test:#6d35d0;--call:#0a6f92;--fw:#a02a78;--shell:#23282f;--sig:#23282f;--shell-ink:#f1f3ee;--shell-mut:#a9b2bd;--shadow:0 4px 16px rgba(20,24,20,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1410;--grid:#263027;--panel:#181e19;--soft:#111612;--ink:#e9ece5;--muted:#a0aaa0;--line:#303a31;--accent:#93a7ff;--accent-ink:#0d0f14;
+ --wire:#758576;--edge:#758576;--live:#3ddc97;--now:#fbb040;--bad:#ff8a7a;--good:#3ddc97;--step:#9aa5b3;--test:#bda3ff;--call:#5ccbee;--fw:#f08fcf;--shell:#5f7390;--sig:#2b3646;--shell-ink:#f4f6f1;--shell-mut:#c9d4e0;--shadow:0 4px 16px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1410;--grid:#263027;--panel:#181e19;--soft:#111612;--ink:#e9ece5;--muted:#a0aaa0;--line:#303a31;--accent:#93a7ff;--accent-ink:#0d0f14;
+ --wire:#758576;--edge:#758576;--live:#3ddc97;--now:#fbb040;--bad:#ff8a7a;--good:#3ddc97;--step:#9aa5b3;--test:#bda3ff;--call:#5ccbee;--fw:#f08fcf;--shell:#5f7390;--sig:#2b3646;--shell-ink:#f4f6f1;--shell-mut:#c9d4e0;--shadow:0 4px 16px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+[hidden]{display:none!important}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.mono,.field,pre,.src,code{font-family:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn,select{border:1px solid var(--edge);background:var(--panel);border-radius:8px;padding:6px 11px;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover:not(:disabled),select:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[aria-pressed=true]{border-color:var(--line);background:var(--soft)}.codehd .btn[aria-pressed=true]{border-color:var(--ink)}
+.sr{position:absolute;left:-9999px}.sr:focus{left:8px;top:8px;z-index:20;background:var(--panel);padding:8px 12px}
+.link{border:0;background:none;padding:0;color:var(--accent);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:9px 16px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+header .id{flex:1 1 320px;min-width:0}
+header h1{font-size:13px;line-height:1.4;margin:0;font-weight:600;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#about{font-size:15px;font-weight:600}
+.check{border:1px solid currentColor;background:none;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:650;color:var(--good)}
+.check.no{color:var(--bad)}.check.mid{color:var(--now)}
+.check::after{content:" ?";opacity:.75}
+
+main{flex:1;min-height:0;display:flex}
+.side{flex:none;scrollbar-gutter:stable;background:var(--panel);overflow:auto;padding:14px 16px 20px}
+#right{width:var(--rw,360px);border-left:1px solid var(--line);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.pane{flex:1 1 56%;min-height:0;overflow:auto;padding:14px 16px 20px;scrollbar-gutter:stable}#codebox{flex:1 1 44%;min-height:0;display:flex;flex-direction:column;border-top:3px solid var(--shell)}.codehd{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 14px;font-size:12.5px;color:var(--muted);min-height:36px}.codehd .btn{padding:2px 9px;font-size:12px}
+.side h2{font-size:15px;margin-bottom:2px}.side h3{font-size:13px;margin:18px 0 6px}
+.grip{flex:none;width:7px;margin:0 -3px;cursor:col-resize;z-index:6;touch-action:none}.grip:hover,.grip:focus-visible{background:var(--accent)}
+.grp{font-size:12.5px;font-weight:700;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:9px}
+.row{margin-top:10px}
+.row label{display:flex;flex-wrap:wrap;gap:0 7px;align-items:baseline;margin-bottom:3px;font-size:12.5px;color:var(--muted)}
+.row label b{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.row label b.plain{font-family:inherit}
+.field{width:100%;border:1px solid var(--edge);background:var(--soft);border-radius:7px;padding:6px 8px;font-size:13px;line-height:1.4;resize:none;display:block}
+.field:hover{border-color:var(--accent)}.field[aria-invalid=true]{border:2px solid var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.opt{border:1px solid var(--edge);background:none;border-radius:99px;padding:1px 9px;font-size:12px;color:var(--muted)}
+.opt:hover{border-color:var(--accent)}.opt[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}
+.msg{font-size:12.5px;color:var(--bad);margin-top:3px}.msg:empty{display:none}.msg.soft{color:var(--now)}
+.fake{display:flex;gap:8px;width:100%;border:0;background:none;text-align:left;padding:5px 0;font-size:13px;align-items:baseline}
+.fake span{flex:1;min-width:0}.fake:hover span{text-decoration:underline}.fake b{font-size:12px;color:var(--muted);font-weight:600}.fake b.mine{color:var(--accent)}.fake b.err{color:var(--bad)}
+
+.stage{flex:1;min-width:0;display:flex;flex-direction:column}
+.legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;color:var(--muted)}
+.legend>span{display:flex;align-items:center;gap:5px}.legend .ic{width:16px;height:16px;font-size:10px}
+.view{flex:1;min-width:0;overflow:auto;position:relative;cursor:grab;background-image:radial-gradient(var(--grid) 1.2px,transparent 1.3px);background-size:20px 20px;background-attachment:local}
+.view.drag{cursor:grabbing;user-select:none}
+.space{position:relative;min-width:100%;min-height:100%}
+.board{position:absolute;left:0;top:0;transform-origin:0 0}
+svg.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+.w{fill:none;stroke:var(--wire);stroke-width:2}.w.dash{stroke-dasharray:6 5}.w.hot{stroke:var(--live);stroke-width:3.5}.w.under{stroke:var(--panel);stroke-width:9}.w.now{stroke:var(--now);stroke-width:4.5}
+.dot{fill:var(--wire)}.dot.hot{fill:var(--live)}
+
+.ic{flex:none;width:19px;height:19px;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:800;line-height:1;color:var(--panel);background:var(--step)}
+.call .ic{background:var(--call)}.return .ic{background:var(--good)}.raise .ic{background:var(--bad)}.in .ic{background:var(--ink)}
+.mod{position:absolute;width:200px;padding-bottom:22px;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;z-index:2;transition:left .2s,top .2s,border-color .15s,box-shadow .15s}
+/* the function itself: a shell around the circuit, with the real signature as its top edge */
+.shell{position:absolute;border:3px solid var(--shell);border-radius:14px;background:color-mix(in srgb,var(--panel) 45%,var(--bg));z-index:0;pointer-events:none}
+.shell .end{position:absolute;left:14px;bottom:5px;font:700 17px ui-monospace,Menlo,Consolas,monospace;color:var(--shell)}
+.sig :focus-visible{outline-color:#fff}.sig{position:absolute;z-index:2;background:var(--sig);border:3px solid var(--shell);border-bottom:0;color:var(--shell-ink);border-radius:13px 13px 0 0;padding:10px 16px 11px;font:600 14.5px/2 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+.sig .kw{color:var(--shell-mut);font-weight:400}.sig .fn{font-size:21px;font-weight:750;overflow-wrap:anywhere}
+.sig.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--now) 60%,transparent)}
+.arg{border:1px solid color-mix(in srgb,var(--shell-mut) 55%,transparent);background:color-mix(in srgb,var(--shell-ink) 9%,transparent);border-radius:7px;padding:1px 8px;font:inherit;font-size:13px;line-height:1.5;color:var(--shell-mut);margin:0 1px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.arg b{color:var(--shell-ink);font-weight:650}.arg:hover{border-color:var(--shell-ink)}.arg.bad{border-color:#ff8a7a}
+.port{position:absolute;z-index:3;width:14px;height:14px;border-radius:4px;transform:translate(-50%,-50%);background:var(--wire);border:2px solid var(--bg)}.port.ok{background:var(--live)}.port.err{background:var(--bad)}
+.exit{position:absolute;z-index:3;font:700 12.5px/20px ui-monospace,Menlo,Consolas,monospace;transform:translate(-100%,-50%);color:var(--panel);background:var(--live);border-radius:7px;padding:0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exit.err{background:var(--bad);color:var(--panel)!important}
+.flow{position:absolute;z-index:2;transform:translate(-50%,-50%);font:600 12px/18px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--live);border:1px solid var(--live);border-radius:99px;padding:0 9px;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+.w.bad{stroke:var(--bad);stroke-width:3.5}
+.ln{position:absolute;right:2px;bottom:0;z-index:1;border:0;background:none;min-width:36px;min-height:26px;justify-content:flex-end;padding:2px 8px;font:600 11.5px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);display:flex;gap:4px;align-items:center;border-radius:5px}
+.ln::before,.src i::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--edge)}@media(hover:hover){.ln:not([aria-pressed=true]):not(:focus-visible)::before{visibility:hidden}.mod:hover .ln::before{visibility:visible!important}}.src .none i::before{border-color:transparent}
+.ln:hover::before,.src div:hover i::before{border-color:var(--bad)}.ln[aria-pressed=true]::before,.src .bp i::before{background:var(--bad);border-color:var(--bad)}
+.mod::before,.mod.out::after{content:"";position:absolute;top:18px;width:10px;height:10px;border-radius:3px;background:var(--panel);border:2px solid var(--wire);z-index:1}
+.mod::before{left:-6px}.mod.out::after{right:-6px}
+.mod:hover{border-color:var(--accent)}
+.mod.ran{border-color:color-mix(in srgb,var(--live) 60%,var(--line))}.mod.caught{border-color:var(--bad)}.mod.caught .val{color:var(--bad)}.mod.ran::before,.mod.ran.out::after{border-color:var(--live);background:var(--live)}
+.mod.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 65%,transparent)}
+.mod.now{border-color:var(--now);box-shadow:0 0 0 5px color-mix(in srgb,var(--now) 32%,transparent),var(--shadow)}.mod.now:not(.return)::before{outline:0}.nowtag{position:absolute;left:12px;bottom:4px;font-size:12px;font-weight:700;color:var(--now)}
+.mod.now::before,.mod.now.out::after{border-color:var(--now);background:var(--now)}
+.mod.return.now{border-color:var(--good);background:color-mix(in srgb,var(--good) 11%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 32%,transparent),var(--shadow)}
+.mod.return.now::before{border-color:var(--good);background:var(--good)}
+.mod.fail{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 30%,transparent)}
+.mod.fail::before{border-color:var(--bad);background:var(--bad)}
+.mod.unused{background:var(--bg);border-style:dashed}.mod.unused .t,.mod.unused .val{color:var(--muted)}.mod.unused .ic{opacity:.45}
+.hd{display:flex;gap:8px;align-items:flex-start;width:100%;border:0;background:none;text-align:left;padding:9px 11px 2px;font-weight:650;font-size:13.5px;line-height:1.3}
+.hd::after{content:"";position:absolute;inset:0;border-radius:10px}
+.hd .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.val{padding:0 12px 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:19px}
+.by{margin:2px 11px 0 12px;font-size:12px;color:var(--fw)}
+.inside{position:relative;z-index:1;display:block;margin:3px 12px 2px;padding:2px 8px;border:1px dashed var(--accent);color:var(--accent);background:none;border-radius:7px;font-size:12px;font-weight:600}
+.frame{position:absolute;border:1.5px dashed color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 4%,transparent);z-index:0}
+.frame.busy{border-color:color-mix(in srgb,var(--now) 65%,var(--line))}
+.tab{position:absolute;z-index:3;border:0;background:none;color:var(--accent);font-size:12px;font-weight:650;padding:2px 4px;white-space:nowrap}
+.lab{position:absolute;z-index:2;font-size:12.5px;font-weight:650;color:var(--muted);white-space:nowrap;border:0;background:none;padding:0;line-height:17px}
+button.lab{color:var(--accent)}.lab.hot{color:var(--live)}
+.chip{position:absolute;z-index:2;height:28px;border:1px dashed var(--accent);background:var(--panel);color:var(--accent);border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;padding:0 10px}
+.chip.now{border:2px solid var(--now);color:var(--now)}.chip.stop::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:5px}.chip.ran{border:1.5px solid var(--live);color:var(--live)}
+.token{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:var(--now);color:var(--panel);font:700 12px ui-monospace,Menlo,Consolas,monospace;border-radius:99px;padding:3px 9px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--shadow)}
+
+.tabs{flex:none;display:flex;border-bottom:1px solid var(--line);padding:0 10px}
+.tabs button{flex:1;border:0;background:none;padding:12px 4px 10px;font-weight:600;font-size:13px;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.src.wrap #src{min-width:0;width:100%}.src.wrap s{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#delta:not(:empty){border:1px solid var(--edge);border-radius:10px;padding:10px 13px;margin-bottom:12px;display:grid;gap:6px;font-size:13px;overflow-wrap:anywhere}.dr{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px}.dk{color:var(--muted);font-weight:650}.was{color:var(--muted)}.dr .err{color:var(--bad)}.dif,.used{display:grid;gap:3px}.used{gap:8px;font-size:13px;overflow-wrap:anywhere}.dr code,.used code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:650}
+.verdict{border-radius:10px;padding:11px 13px;margin-bottom:12px;border:1.5px solid var(--good);background:color-mix(in srgb,var(--good) 9%,var(--panel))}
+.verdict b{display:block;font-size:16px;line-height:1.3}.verdict small{font-size:13px;font-weight:650;color:var(--good)}
+.verdict.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel))}.verdict.err small{color:var(--bad)}
+.verdict.wait{border-color:var(--line);background:var(--soft)}.verdict.wait small{color:var(--muted)}
+.verdict p{margin-top:4px;overflow-wrap:anywhere}
+.tree{display:grid;grid-template-columns:fit-content(64%) minmax(0,1fr);font-size:13px}
+.tree>*{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.tree>*:nth-last-child(-n+2){border-bottom:0}
+.tree>.k{font-weight:600;padding-right:14px}.tree>.wide{grid-column:1/-1;border-bottom:0;padding-bottom:0}.tree>.nest{grid-column:1/-1;padding:0 0 4px 12px;border-left:2px solid var(--line)}
+.s{color:var(--ink);white-space:pre-wrap}.n{color:var(--call);font-weight:600}.z{color:var(--muted);font-style:italic}.chg{background:color-mix(in srgb,var(--now) 16%,transparent);border-radius:3px}
+.big{font-size:20px;font-weight:650;overflow-wrap:anywhere;padding:2px 0 4px}.tbl{overflow:auto}table{border-collapse:collapse;font-size:13px;width:100%}th{text-align:left;font-weight:600;color:var(--muted);font-size:12.5px}td,th{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.side pre{margin:0;font-size:12px;line-height:1.55;overflow:auto;max-height:340px;background:var(--soft);border-radius:8px;padding:8px 10px}
+#step h2{font-size:16px;line-height:1.3}
+.kind{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.fwbox{border-left:3px solid var(--fw);padding:1px 0 1px 10px;margin-top:12px;overflow-wrap:anywhere}.fwbox div+div{color:var(--muted);margin-top:4px;font-size:12.5px}
+.own{display:grid;gap:7px}.own select{width:100%}.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:14px}
+.ans{display:grid;gap:4px}.nth{font-size:12.5px;font-weight:650}.hint{font-size:12.5px;color:var(--muted)}.each{display:flex;gap:6px;align-items:center;font-size:13px}
+#story ol{list-style:none;margin:10px 0 0;padding:0}
+#story button{display:flex;gap:9px;width:100%;text-align:left;border:0;background:none;border-radius:7px;padding:5px 7px;align-items:flex-start}
+#story button:hover{background:var(--soft)}#story .now{background:color-mix(in srgb,var(--now) 15%,transparent)}#story .later{color:var(--muted)}#story .later .d{visibility:hidden}
+#story i{flex:none;width:22px;text-align:right;font-style:normal;color:var(--muted);font-size:12.5px;line-height:19px}
+#story span{min-width:0;overflow-wrap:anywhere}#story em{display:block;font-style:normal;color:var(--muted);font-size:13px}#story .bad em{color:var(--bad)}
+.src{flex:1;min-height:0;font-size:12.5px;line-height:1.65;overflow:auto;background:var(--soft);position:relative}#src{padding:6px 0}
+.src #src>div{white-space:pre;padding:0 6px 0 62px;position:relative;cursor:pointer;border-left:3px solid transparent}.src div:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.src .hit{border-left-color:var(--live)}.src .skip{color:var(--muted)}
+.src #src>div{display:flex;flex-wrap:wrap}.src u{margin-left:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none;font-weight:650;color:var(--live);background:color-mix(in srgb,var(--live) 13%,var(--panel));border-radius:5px;padding:0 7px;font-size:12px}.src u.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--panel))}.src s{text-decoration:none;padding-right:16px}
+.src #src>div.end{background:color-mix(in srgb,var(--good) 12%,transparent);border-left-color:var(--good)}.src #src>div.pick{box-shadow:inset 3px 0 var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}.src i{position:absolute;left:0;top:0;display:inline-flex;gap:5px;align-items:center;justify-content:flex-end;width:58px;padding-right:10px;color:var(--muted);font-style:normal}.src .first i::after{content:"▶";color:var(--now);font-size:10px;margin-right:-8px}.src div:not(.first) i{padding-right:15px}
+.src .on{background:color-mix(in srgb,var(--now) 16%,transparent);border-left-color:var(--now)}
+.exp{margin-top:18px}.exp label{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin-bottom:4px}.ok{color:var(--good)}.err{color:var(--bad)}
+
+footer{background:var(--panel);border-top:1px solid var(--line);padding:9px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.ctl{display:flex;gap:6px}#play{min-width:138px}
+.seek{flex:1 1 200px;min-width:140px}.seek input{width:100%;margin:0;accent-color:var(--accent);display:block}
+#now{display:flex;gap:10px;font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden}#now b{overflow:hidden;text-overflow:ellipsis}#now span{color:var(--muted)}
+
+#stOwn .opts{margin:0}details{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:650;font-size:13px;cursor:pointer}#vars{margin-top:6px}.rounds tr.go{cursor:pointer}.rounds tr.go:hover{background:var(--soft)}.rounds .chg{font-weight:650}.ctl{flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);max-width:620px;width:92vw;max-height:86vh;padding:20px 24px;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.45)}dialog h2{font-size:18px}dialog h3{font-size:14.5px;margin:18px 0 5px}dialog ol,dialog ul{margin:4px 0;padding-left:20px}dialog li{margin:3px 0}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.keys kbd{font:600 12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 7px;background:var(--soft);justify-self:start}
+
+@media (max-width:820px){body{overflow:auto;height:auto}main{flex-direction:column;flex:none}#left,#right{width:auto;border:0;border-bottom:1px solid var(--line);overflow:visible}.stage{flex:none;order:-1;height:54vh}.grip{display:none}#story ol{max-height:50vh;overflow:auto}footer{position:sticky;bottom:0;z-index:8}.legend{display:none}#right{display:block}.src{max-height:320px}#right{width:auto}}
+@media (max-height:500px){footer{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* calm: one loud thing at a time. The current box and the primary button are strong, what ran is plain, what has not run is only an outline */
+.btn.quiet{border-color:transparent;background:none;font-weight:550;color:var(--muted)}.btn.quiet:hover:not(:disabled){border-color:transparent;color:var(--ink);background:var(--soft)}.btn.quiet[aria-pressed=true]{color:var(--ink);background:var(--soft);border-color:var(--line)}
+header{padding:8px 16px}header h1{display:none}#about{font-size:14.5px}#help{border-color:transparent;font-weight:550;color:var(--muted)}
+.check{border:0;padding:4px 0;font-weight:550;color:var(--muted)}.check::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:7px}.check.no::before{background:var(--bad)}.check.mid::before{background:var(--now)}.check.no,.check.mid{color:var(--now)}.check.no{color:var(--bad)}
+.view{background-image:none;scrollbar-gutter:stable}
+.shell{border-width:2px}.sig{border-width:2px;padding:7px 16px 8px}.sig .fn{font-size:18px}.arg{border-color:transparent}.arg:hover{border-color:var(--shell-ink)}.arg.more{color:var(--shell-ink)}
+.sig.now{box-shadow:none}
+.port{display:none}.mod::before,.mod.out::after{display:none!important}
+.w{stroke:color-mix(in srgb,var(--wire) 62%,var(--bg));stroke-width:1.5}.w.hot{stroke-width:2.5}.w.now{stroke-width:3.5}.w.bad{stroke-width:3}.dot{fill:color-mix(in srgb,var(--wire) 62%,var(--bg))}
+.mod{border-width:1px;padding-bottom:9px;background:var(--panel)}
+.mod:not(.ran):not(.now):not(.fail):not(.sel){background:transparent}.mod:not(.ran):not(.now):not(.fail) .t{color:var(--muted)}
+.mod.ran{border-color:color-mix(in srgb,var(--live) 45%,var(--line))}.mod.caught{border-color:var(--bad)}
+.mod.now{border:2px solid var(--now);margin:-1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--now) 22%,transparent)}.mod.now .val{font-weight:650}
+.mod.return.now{border-color:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 20%,transparent)}
+.hd{font-weight:600}
+.mod .ic{background:none;color:var(--muted);width:auto;min-width:13px;height:18px;font-size:13px}.mod.step .ic{display:none}.mod.raise.ran .ic,.mod.fail .ic{color:var(--bad)}.mod.return.ran .ic{color:var(--good)}
+.by{color:var(--muted);visibility:hidden;margin:0 12px}.mod.ran .by,.mod.now .by,.mod.fail .by{visibility:visible}
+.ln{background:var(--panel);right:1px;bottom:1px;min-height:24px}.ln:not([aria-pressed=true]):not(:focus-visible){opacity:0;pointer-events:none}.mod:hover .ln,.mod.sel .ln{opacity:1!important;pointer-events:auto!important}.fwbox details{margin-top:4px;border:0;padding:0;font-size:12.5px;color:var(--muted)}.fwbox summary{font-size:12.5px}
+.frame{border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 2.5%,transparent)}.tab{color:var(--muted);font-weight:550}
+.lab{font-weight:550;font-size:12px}button.lab{color:var(--muted)}.lab.hot,button.lab.hot{color:var(--live)}
+.inside{border:0;padding:1px 0;margin:1px 12px 0;color:var(--muted);font-weight:550}.inside:hover,.tab:hover,button.lab:hover{color:var(--accent);text-decoration:underline}
+.chip{height:24px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-weight:550;border-radius:99px}.chip:hover{border-color:var(--accent);color:var(--accent)}.chip.ran{border-width:1px}
+.tabs button{padding:11px 4px 9px;font-weight:550}.tabs button[aria-selected=true]{border-width:2px;font-weight:650}
+#values select{width:100%}#values .two{display:flex;gap:2px;margin:2px 0 0 -10px}#ready{margin-bottom:12px;color:var(--muted)}#ready b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+#inMore{border:0;margin-top:2px;padding-top:0}#inMore.few>summary{display:none}#inMore:not(.few){border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+summary{font-weight:550}details[open]>summary{font-weight:650}#right .row label b{font-weight:650}
+.verdict{border-width:1px}.verdict small{font-weight:550}
+#codebox{border-top:1px solid var(--line)}
+#tray{background:var(--panel);border-top:1px solid var(--line);padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}#tray #seek{flex:0 1 260px;min-width:120px;margin:0 8px;accent-color:var(--accent)}#tray .sep{width:1px;height:18px;background:var(--line);margin:0 6px}#tray select{border-color:var(--line);font-weight:550;padding:4px 8px}#play{min-width:84px}
+footer{flex-wrap:nowrap}#next{min-width:142px;padding:9px 16px;font-size:14px}#now{flex:1;min-width:0;margin:0}#now b{font-weight:600}
+@media (max-width:820px){footer{flex-wrap:wrap}#now{order:3;flex-basis:100%}.ctl{flex-wrap:nowrap}#next{min-width:120px}}
+
+.src b.op{font-weight:inherit;white-space:nowrap}
+/* the code: the running lines wear the same frame as the active box */
+#right{width:var(--rw,clamp(370px,31vw,600px))}
+#codebox{flex:0 1 auto;max-height:50%;border-top:0;border-bottom:1px solid var(--line)}.codehd{min-height:34px;padding:5px 14px;font-weight:550}.pane{flex:1 1 0}
+.src{--gut:46px;font-size:12.5px;line-height:1.6;background:var(--panel)}#src{position:relative;padding:4px 0 8px;min-width:0;width:100%}
+.src #src>div{display:block;border-left:0;padding:0 8px 0 calc(var(--gut) + var(--in,0ch) + 2ch);white-space:normal;position:relative;z-index:1}
+.src #src>div s{display:block;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere;padding:0;min-height:1.6em}
+.src #src>div i,.src #src>div:not(.first) i{width:calc(var(--gut) - 6px);padding-right:4px;font-size:11.5px;line-height:20px;text-indent:0}.src .first i::after{content:none}
+.src{overflow-x:hidden}.src i::before{flex:none;visibility:hidden}.src div:hover i::before,.src .bp i::before{visibility:visible}@media(hover:none){.src i::before{visibility:visible}}
+.src #src>div.on,.src #src>div.end{background:none}.src .on{color:var(--ink)}.src .on i{color:var(--ink);font-weight:700}
+.src #src>div.pick{box-shadow:none;background:color-mix(in srgb,var(--accent) 13%,transparent)}.src #src>div.link{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.src .oops i{color:var(--bad);font-weight:700}
+.src #src>#cur{position:absolute;left:3px;right:4px;z-index:0;padding:0;border:2px solid var(--now);border-radius:8px;background:color-mix(in srgb,var(--now) 10%,transparent);pointer-events:none}.src #src>#cur.end{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}.src #src>#cur.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.src u,.src u.bad{position:absolute;right:10px;bottom:0;margin:0;padding:0;background:none;font-size:12px;line-height:20px;text-indent:0;white-space:pre;color:var(--ink);font-weight:700}.src u.bad{color:var(--bad)}.src u.round{color:var(--muted);font-weight:500}
+.mod.link{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+.mod .ln{top:-21px;bottom:auto;right:8px;min-height:0;height:22px;min-width:0;padding:0 8px;background:var(--panel);border:1px solid var(--edge);border-radius:99px}
+.mod.now .ln,.mod.fail .ln{opacity:1!important;pointer-events:auto!important;top:-21px;bottom:auto;right:8px;min-height:0;height:22px;min-width:0;padding:0 8px;border:1px solid var(--now);border-radius:99px;color:var(--now)}.mod.now .ln:not([aria-pressed=true])::before,.mod.fail .ln:not([aria-pressed=true])::before{display:none}
+.mod.return.now .ln{border-color:var(--good);color:var(--good)}.mod.fail .ln{border-color:var(--bad);color:var(--bad)}
+@media (max-width:820px){#right{width:auto}.stage{height:42vh}#codebox{max-height:none}.src{max-height:30vh}}
+
+/* before the first step the big area shows the function itself; the first step turns it into the circuit */
+#stage{position:relative}#intro{display:none;position:absolute;inset:0;z-index:20;background:var(--panel)}
+.intro #intro{display:flex}.intro #codebox{flex:1;min-width:0;max-height:none;height:auto;border:0}.intro .codehd{padding:9px 22px}.intro #srcbox{max-height:none;font-size:14.5px;line-height:1.75;padding:4px 14px 20px}.intro .src #src>div i,.intro .src #src>div:not(.first) i{line-height:25px;font-size:12.5px}
+.intro #tc,.intro #fold,.intro #zf,.intro #zo,.intro #zi{display:none}
+.morph{position:absolute;inset:0;z-index:21;overflow:hidden;pointer-events:none}.morph>.bg{position:absolute;inset:0;background:var(--panel)}
+.morph s{position:absolute;text-decoration:none;white-space:pre-wrap;overflow-wrap:anywhere;text-indent:-2ch;padding-left:2ch;color:var(--ink)}.morph s b.op{font-weight:inherit;white-space:nowrap}
+.flyer{position:absolute;box-sizing:border-box;overflow:hidden;border:2px solid var(--now);border-radius:9px;background:var(--panel);box-shadow:0 6px 20px #0003}.flyer>div{position:absolute;inset:0;transform-origin:0 0}
+.flyer .mod,.flyer .chip{left:-2px!important;top:-2px!important;margin:0;transition:none}.flyer .ln{display:none}
+.mod .ln.bot{top:auto;bottom:-21px}.mod .ln.lft{right:auto;left:8px}
+</style>
+</head>
+<body>
+<button class="sr" id="skip">Skip to the story: every step in words</button>
+<header>
+  <div class="id"><h1 id="name"></h1><div id="about"></div></div>
+  <button class="check" id="check" title="How far can I trust this page?"></button>
+  <button class="btn" id="help">Help</button>
+</header>
+<main>
+  <div class="stage" id="stage"><div class="view" id="view" role="region" tabindex="0" aria-label="Circuit"><div class="space" id="space"><div class="board" id="board"><svg class="wires" id="wires" width="1" height="1"></svg></div></div></div>
+  <div id="intro"></div></div>
+  <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-label="Width of the details panel" tabindex="0"></div>
+  <section class="side" id="right" aria-label="Details">
+    <div id="codebox"><div class="codehd"><span id="where"></span><span class="tools" id="langs" hidden><button class="btn" id="vown"></button><button class="btn" id="vjs">JavaScript</button></span></div><div class="src mono" id="srcbox" tabindex="0" aria-label="Function code"><div id="src"></div></div></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="values">Values</button><button role="tab" data-tab="step">This step</button><button role="tab" data-tab="result">Result</button><button role="tab" data-tab="story" id="storyTab" hidden>Every step</button></div>
+    <div class="pane" id="pane">
+    <div id="values"><div id="ready"></div>
+      <select id="sets" aria-label="Example"></select>
+      <div class="two"><button class="btn quiet" id="dice" title="R">Random values</button><button class="btn quiet" id="undo" title="Undo the last change to values or answers (Ctrl+Z)" hidden>Undo</button></div>
+      <details id="inMore" open><summary id="inSum"></summary><div id="inputs"></div></details>
+      <details id="fakes" hidden><summary id="fakeSum"></summary><p class="muted" style="font-size:12.5px">This code is not run. Click one to change its dummy answer, or to make it fail.</p><div id="fakeList" style="margin-top:4px"></div></details></div>
+    <div id="result" hidden><div id="delta" role="status"></div><div id="res"></div>
+      <details id="resMore"><summary>Check, copy or save this result</summary><div class="tools" id="resTools" style="margin-top:10px"><button class="btn" id="raw" aria-pressed="false">Raw data</button><button class="btn" id="copy">Copy result</button></div>
+      <div class="exp"><label for="expect">What did you expect? <b id="verdict"></b></label><input class="field" id="expect" spellcheck="false" placeholder="Example: 37.99 or ValueError"></div>
+      <div class="tools" style="margin-top:16px"><button class="btn" id="copyCase" title="Inputs and chosen answers, in the format of data.json">Copy test case</button><button class="btn" id="pasteCase" title="Load a copied test case">Paste test case</button></div></details></div>
+    <div id="step" hidden><div id="stTop"></div><div id="stIo"></div><div id="stOwn"></div><details id="all"><summary>All variables at this point</summary><div id="vars"></div></details></div>
+    <div id="story" hidden><p class="muted">Everything that happened, in order. Click a line to go there.</p><ol id="list"></ol></div>
+    </div>
+  </section>
+</main>
+<div id="tray" role="group" aria-label="More controls" hidden>
+  <button class="btn quiet" id="play" title="P">▶ Play</button><select id="speed" aria-label="Speed"><option value="1600">Slow</option><option value="1000" selected>Normal</option><option value="350">Fast</option></select>
+  <input type="range" id="seek" min="0" value="0" aria-label="Step"><i class="sep"></i>
+  <button class="btn quiet" id="fold" title="E">Expand all</button><button class="btn quiet" id="zf" title="F">Fit</button><button class="btn quiet" id="zo" aria-label="Zoom out">−</button><button class="btn quiet" id="zi" aria-label="Zoom in">+</button><i class="sep"></i>
+  <button class="btn quiet" id="words">Every step in words</button><button class="btn quiet" id="theme">Light or dark</button>
+</div>
+<footer>
+  <div class="ctl">
+    <button class="btn main" id="next" title="Space or →">Run first step</button>
+    <button class="btn quiet" id="prev" title="Step back (←)">Back</button>
+    <button class="btn quiet" id="stopNext" title="Run at full speed to the next breakpoint (F8)" hidden>Next stop</button>
+    <button class="btn quiet" id="last" title="Go to the result (End)">Skip to result</button>
+  </div>
+  <div id="now" aria-live="polite"></div>
+  <div class="ctl"><button class="btn quiet" id="tc" aria-pressed="true" title="C">Code</button><button class="btn quiet" id="more" aria-pressed="false" title="M">More</button></div>
+</footer>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT">How to use this page</h2>
+  <ol><li><b>Press “Run first step”.</b> Each press runs one box and shows what it did. “Skip to result” runs the rest at once.</li><li>The page opens with the code. The first step turns it into the circuit.</li><li><b>Orange is now.</b> The orange box and the orange frame in the code are the same step.</li><li><b>Follow the green line.</b> It is the path your values took through the function. Red means an error.</li><li><b>Change a value</b> under “Values”, or click it in the dark bar. The run stays where it was, if it still gets there.</li></ol>
+  <p>Nothing real happens here: no emails, no database, no internet.</p>
+  <h3>The boxes</h3><div class="legend" id="legend"></div>
+  <h3>Can I trust it?</h3><p id="trust"></p><div id="diff"></div>
+  <h3>For experts</h3><ul><li>Under “Values”, open “Answers from other code” to make a call fail or return your own value. After every change, the Result tab says what became different and why. In a loop, each round can get a different answer.</li><li>“Copy test case” copies your inputs and answers in the format of the skill's data.json.</li><li>Point at a line of code to see its box, or at a box to see its lines. “Code” hides or shows the source. “More” has play, speed, a slider, expand all, zoom, and every step in words. The page remembers what you leave open.</li><li>Hover over a box to see its line number. Click the number, there or in the code, to set a breakpoint. The run pauses after that line. “Next stop” runs to it at full speed. Drag the edge of the right panel to make the code wider.</li></ul>
+  <h3>Keyboard</h3><div class="keys"><kbd>Space</kbd><span>one step</span><kbd>← →</kbd><span>one step back or forward</span><kbd>P</kbd><span>play or pause</span><kbd>C M E</kbd><span>code, more controls, expand all</span><kbd>Home End</kbd><span>start, result</span><kbd>B</kbd><span>breakpoint on this step</span><kbd>R</kbd><span>random values</span><kbd>F</kbd><span>fit the circuit on screen</span><kbd>F8 F10</kbd><span>next stop, one step</span><kbd>?</kbd><span>this help</span></div>
+  <label class="each" style="margin-top:8px"><input type="checkbox" id="letters" checked>Use the letter shortcuts (P, C, M, E, B, R, F, ?)</label>
+  <form method="dialog" style="margin-top:18px"><button class="btn main">Close</button></form>
+</dialog>
+<script>/*__QA_ENGINE__*/</script>
+<script>/*__QA_CIRCUIT__*/</script>
+<script type="application/json" id="data">__QA_DATA__</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent), C = window.QA_CIRCUIT, $ = id => document.getElementById(id);
+QA.prepare(C);
+const LANG = D.language, rep = v => QA.repr(v, LANG), isJS = /^(js|jsx|ts|tsx|javascript|typescript)$/i.test(LANG);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SRC = D.source.replace(/\s+$/, '').split('\n'), NAMES = D.params.map(p => p.name);
+// with a translation, code can be shown in the original language or in JavaScript
+const X = D.translation, VIEW = { own: { lines: SRC, start: D.startLine, key: 'lines' }, js: X && { lines: X.source.split('\n'), start: 1, key: 'jsLines' } };
+let view = VIEW.own;
+const LANGNAME = ({ php: 'PHP', csharp: 'C#', cpp: 'C++', javascript: 'JavaScript', typescript: 'TypeScript', js: 'JavaScript', ts: 'TypeScript' })[D.language.toLowerCase()] || D.language[0].toUpperCase() + D.language.slice(1);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* ---------- index of modules ---------- */
+const B = {}, PATH = {}, CONT = ['loop', 'group', 'try'];
+QA.walk(C.flow, (b, path) => { B[b.id] = b; PATH[b.id] = path.map(([p, k]) => CONT.includes(p.kind) ? p.id : p.id + '#' + k); });
+const count = list => { let n = 0; QA.walk(list, () => n++); return n; };
+const partOf = key => { const [id, k] = key.split('#'); return QA.parts(B[id]).find(p => p[0] === k)[1]; };
+const foldable = [];                                  // container ids and branch keys that can be hidden
+for (const id in B) { if (CONT.includes(B[id].kind)) foldable.push(id); else for (const [k, s] of QA.parts(B[id])) if (count(s)) foldable.push(id + '#' + k); }
+const shut = new Set();
+const hidden = id => PATH[id].some(k => shut.has(k));
+const depth = k => PATH[k.split('#')[0]].filter(x => foldable.includes(x)).length;
+foldable.forEach(k => shut.add(k));                   // starts with the main path only; the run opens the rest as it gets there
+
+/* ---------- state ---------- */
+let place = {}, pinned = false, curSet = 0, saved = null, wait = 0; const undos = [];
+let run, cur = 0, zoom = 1, timer = null, anim = 0, sel = null, tab = 'values', raw = false, autoFit = true, wrapW = 800, inputs = {};
+const over = {}, fields = {}, texts = {}, bad = new Set(), evalOver = {}, owns = {}, fakes = {}, args = {}, breaks = new Set(), BRACE = !/^(python|py|ruby|rb|lua|elixir)$/i.test(D.language);
+
+/* ---------- showing values so that anyone can read them ---------- */
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v) && [Object.prototype, null].includes(Object.getPrototypeOf(v));
+const simple = v => !Array.isArray(v) && !isObj(v);
+function brief(v) {                                   // a few words, for tight places
+  if (Array.isArray(v)) return v.length ? v.length <= 3 && v.every(x => simple(x) && String(x).length < 12) ? rep(v) : plural(v.length, 'item') : 'empty list';
+  if (isObj(v)) { const k = Object.keys(v), s = k.filter(x => simple(v[x])).slice(0, 2); return !k.length ? 'empty' : s.length ? s.map(x => x + ': ' + rep(v[x])).join(', ') + (k.length > s.length ? ', …' : '') : plural(k.length, 'field'); }
+  return rep(v);
+}
+function scalar(v) {
+  if (v === null || v === undefined || v === '') return el('span', 'z', v === '' ? 'empty text' : rep(v));
+  return typeof v === 'string' ? el('span', 's', v) : el('span', typeof v === 'object' ? 's' : 'n', rep(v));
+}
+const MANY = 60;
+const wbr = (e, name) => { String(name).split(/(?<=[_.])|(?<=[a-z])(?=[A-Z])/).forEach((x, i) => { if (i) e.append(el('wbr')); e.append(x); }); return e; };   // long names break at sensible places
+function tree(v, changed) {                           // full value as rows and tables
+  if (simple(v)) return scalar(v);
+  const keys = Array.isArray(v) ? null : Object.keys(v);
+  if (keys ? !keys.length : !v.length) return el('span', 'z', keys ? 'no fields' : 'empty list');
+  if (!keys && v.every(isObj)) {                      // a list of similar things is a table
+    const cols = [...new Set(v.flatMap(Object.keys))];
+    if (cols.length && cols.length <= 5 && v.every(o => cols.every(c => simple(o[c])))) {
+      const w = el('div', 'tbl'), t = el('table'), h = el('tr'); cols.forEach(c => h.append(el('th', '', c))); t.append(h);
+      v.slice(0, MANY).forEach(o => { const r = el('tr'); cols.forEach(c => { const d = el('td'); if (c in o) d.append(scalar(o[c])); r.append(d); }); t.append(r); });
+      w.append(t); if (v.length > MANY) w.append(el('div', 'hint', `and ${v.length - MANY} more, see Raw data`)); return w;
+    }
+  }
+  const g = el('div', 'tree'), list = keys || v.map((_, i) => i);
+  for (const k of list.slice(0, MANY)) {
+    const x = v[k], name = keys ? k : 'item ' + (k + 1), c = changed && changed.includes(k) ? ' chg' : '', flat = simple(x) || (Array.isArray(x) ? !x.length : !Object.keys(x).length);
+    if (flat) { const d = el('div', c); d.append(tree(x)); g.append(wbr(el('div', 'k'), name), d); }
+    else { const n = el('div', 'nest'); n.append(tree(x)); const t = el('div', 'k wide'); t.append(wbr(el('span', c), name)); g.append(t, n); }
+  }
+  if (list.length > MANY) g.append(el('div', 'wide hint', `and ${list.length - MANY} more, see Raw data`));
+  return g;
+}
+
+/* ---------- build the page parts ---------- */
+const board = $('board'), els = {}, ICON = { step: 'ƒ', if: '?', switch: '?', call: '↗', loop: '↻', group: '▣', try: '!', return: '✓', raise: '✕', break: '⏏', continue: '⤼' };
+const KIND = { step: 'Sets a value', if: 'Decision', switch: 'Decision', call: 'Other code, dummy answer', loop: 'Loop', group: 'Several steps', try: 'Watches for errors', return: 'Returns', raise: 'Stops with an error', break: 'Leaves the loop', continue: 'Skips to next round' };
+const kindOf = b => b.framework && b.kind === 'call' ? 'Done by ' + b.framework.name + ', dummy answer' : KIND[b.kind];
+const code = b => { const r = b[view.key]; if (!r) return ''; const l = view.lines.slice(r[0] - view.start, r[1] - view.start + 1), ind = Math.min(...l.filter(x => x.trim()).map(x => /^\s*/.exec(x)[0].length)); return l.map(x => x.slice(ind)).join('\n'); };
+const fieldText = (v, p) => typeof v === 'string' && /^str/.test(p.type || '') && v === v.trim() && v && !/^(None|null|undefined)$|^['"]/.test(v) ? v : rep(v);
+function focusIn(n) { setTab('values'); $('inMore').open = true; const f = fields[n].f; f.scrollIntoView({ block: 'center' }); f.focus(); }
+function makeIn() {
+  // the signature as written in the source, with the current value inside every argument
+  const m = el('div', 'sig'), fn = D.function.split('.').pop(), first = SRC.find(l => new RegExp('\\b' + fn.replace(/\$/g, '\\$') + '\\b').test(l) && !/^\s*(@|#|\/\/|\*)/.test(l)) || '', kw = first.slice(0, Math.max(0, first.indexOf(fn))).trim();
+  if (kw && kw.length < 40) m.append(el('span', 'kw', kw + ' ')); m.append(el('span', 'fn', fn), ' (');
+  NAMES.forEach((n, i) => { const a = el('button', 'arg'), v = el('b'); a.append(n + ' ', v); a.title = 'Change ' + n; a.onclick = () => { focusIn(n); fields[n].f.select(); }; m.append(i ? ' ' : '', a); args[n] = { a, v }; });
+  if (NAMES.length > 4) { const a = el('button', 'arg more', `+${NAMES.length - 3} more`); a.onclick = () => focusIn(NAMES[3]); m.append(' ', a); }
+  $('inMore').classList.toggle('few', NAMES.length <= 4); $('inMore').open = NAMES.length <= 4; $('inSum').textContent = `Change the ${NAMES.length} values`; $('inMore').ontoggle = () => draw();
+  m.append(BRACE ? ') {' : LANG.toLowerCase() === 'ruby' ? ')' : '):'); board.append(m); els.__in = { m };
+  const sh = el('div', 'shell'); if (BRACE) sh.append(el('span', 'end', '}')); board.prepend(sh); els.__shell = sh;
+  const groups = NAMES.map(n => (/^(\w+)\.\w+$/.exec(n) || [])[1]); let last;
+  if (!NAMES.length) $('inputs').append(el('p', 'muted row', 'This function takes no inputs.'));
+  D.params.forEach((p, i) => {
+    const g = groups[i]; if (g && g !== last) $('inputs').append(el('div', 'grp', g)); last = g;
+    const r = el('div', 'row'), l = el('label'), f = el('textarea', 'field'), msg = el('div', 'msg'), opts = el('div', 'opts');
+    f.id = 'in' + i; msg.id = 'msg' + i; msg.setAttribute('role', 'status'); f.setAttribute('aria-describedby', msg.id); l.htmlFor = f.id; l.title = p.name + (p.type ? ' · ' + p.type : ''); f.rows = 1; f.spellcheck = false;
+    l.append(el('b', '', g ? p.name.slice(g.length + 1) : p.name), el('span', '', p.note || ''));
+    const type = p.type || '', choices = [...(p.options || (/^bool/.test(type) ? [true, false] : [])), ...(/\?$/.test(type) ? [null] : [])];
+    choices.forEach(v => { const o = el('button', 'opt', v === null ? rep(null) : String(v)); o.dataset.v = fieldText(v, p); o.setAttribute('aria-label', p.name + ': ' + o.textContent); o.onclick = () => { f.value = o.dataset.v; f.oninput(); }; opts.append(o); });
+    f.oninput = () => { remember(p.name); texts[p.name] = f.value; edited(); clearTimeout(wait); if (N() > 400) wait = setTimeout(compute, 200); else compute(); };
+    r.append(l, f); if (choices.length) r.append(opts); r.append(msg); $('inputs').append(r); fields[p.name] = { f, msg, p, opts };
+  });
+}
+function makeMod(b) {
+  const m = el('div', 'mod ' + b.kind + (QA.ends(b) && !QA.parts(b).length ? '' : ' out')), h = el('button', 'hd');
+  h.append(el('span', 'ic', ICON[b.kind]), el('span', 't', b.title)); h.title = kindOf(b);
+  h.onclick = () => { if (b.kind === 'group' || b.kind === 'try') return fold(b.id); pick(b.id); };
+  const v = el('div', 'val'); m.append(h);
+  m.append(v); let by = null; if (b.framework || b.kind === 'call') { by = el('div', 'by'); m.append(by); } let inside = null;
+  if (CONT.includes(b.kind)) { inside = el('button', 'inside'); inside.onclick = () => fold(b.id); m.append(inside); }
+  if (b.kind === 'call') {
+    owns[b.id] = el('div', 'box'); owns[b.id].append(ownBox(b));
+    const f = el('button', 'fake'), s = el('b'); f.append(el('span', '', b.title), s); f.onclick = () => { reveal(b.id); pick(b.id); follow(b.id); $('stOwn').scrollIntoView({ block: 'nearest' }); }; $('fakeList').append(f); $('fakes').hidden = false; fakes[b.id] = s;
+  }
+  const ln = b.lines && el('button', 'ln', ''); if (ln) { ln.onclick = () => toggleBreak(b.id); ln.title = 'Breakpoint: pause after this line'; m.append(ln); }
+  m.onmouseenter = () => linkLines(b); m.onmouseleave = () => linkLines(null); board.append(m); els[b.id] = { m, h, v, inside, ln, by };
+}
+function answerRow(b, n, changed) {                  // one choice: dummy value, own value or an error; n = which time it runs, or null
+  const w = el('div', 'ans'), s = el('select'), f = el('input', 'field'), msg = el('div', 'msg'), when = n === null ? '' : ', ' + nth(n);
+  for (const [k, t] of [['dummy', 'Dummy answer'], ['value', 'My answer'], ['throw', 'Fail with an error']]) { const o = el('option', '', t); o.value = k; s.append(o); }
+  s.setAttribute('aria-label', 'What ' + b.target + ' gives back' + when); f.setAttribute('aria-label', 'Value or error from ' + b.target + when); f.spellcheck = false; f.hidden = true;
+  if (n !== null) w.append(el('span', 'nth', nth(n)));
+  const pills = el('div', 'opts'), names = errorsOf(b); names.forEach(x => { const o = el('button', 'opt', x); o.title = 'The code expects this error'; o.onclick = () => { f.value = x + ': service unavailable'; f.oninput(); }; pills.append(o); });
+  const hint = el('div', 'hint', names.length ? 'Errors the code handles are listed above.' : 'Use the error name from the code. Another name may not be caught.');
+  w.append(s, f, pills, hint, msg);
+  const read = () => {                                // null = the text is not a value
+    msg.textContent = ''; f.hidden = s.value === 'dummy'; pills.hidden = s.value !== 'throw' || !names.length; hint.hidden = s.value !== 'throw';
+    if (s.value === 'value') try { return { mode: 'value', value: QA.parse(f.value) }; } catch (e) { msg.textContent = 'This value is not valid. ' + e.message; return null; }
+    if (s.value === 'throw') { const i = f.value.indexOf(':'); return { mode: 'throw', type: (i < 0 ? f.value : f.value.slice(0, i)).trim() || 'Error', message: i < 0 ? '' : f.value.slice(i + 1).trim() }; }
+    return { mode: 'dummy' };
+  };
+  const write = o => { s.value = o ? o.mode : 'dummy'; f.value = !o || o.mode === 'dummy' ? '' : o.mode === 'value' ? rep(o.value) : (o.type || 'Error') + (o.message ? ': ' + o.message : ''); read(); };
+  s.onchange = () => {
+    const c = run && run.steps.filter(x => x.id === b.id)[n || 0], d0 = c && c.source === 'dummy' ? c : null;
+    if (s.value === 'value') { let d = d0 && d0.ret; if (d === undefined || d === null) try { d = b.dummy(d0 ? d0.args : [], d0 ? QA.clone(d0.before) : {}, QA.T); } catch (e) { d = null; } f.value = rep(d); }
+    if (s.value === 'throw') f.value = (errorsOf(b)[0] || (LANG.toLowerCase() === 'python' ? 'RuntimeError' : 'Error')) + ': service unavailable';
+    changed();
+  };
+  f.oninput = changed;
+  return { w, read, write };
+}
+// error names that the function itself handles around this call
+function errorsOf(b) {
+  const out = [...(b.errors || [])]; QA.walk(C.flow, (x, path) => { if (x.id === b.id) path.forEach(([p, k]) => { if (p.kind === 'try' && k === 'body' && p.catches) out.push(...[...String(p.catches).matchAll(/['"`]([A-Z]\w*)['"`]/g)].map(m => m[1])); }); }); return [...new Set(out)];
+}
+const nth = n => { const k = n + 1, t = k % 100; return k + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][k % 10] || 'th') + ' time'; };
+function ownBox(b) {                                  // choose what a sub-function gives back
+  const w = el('div', 'own'), inLoop = PATH[b.id].some(k => B[k] && B[k].kind === 'loop'), list = el('div', 'own'), add = el('button', 'btn', 'Add another answer'), del = el('button', 'btn', 'Remove last'), tools = el('div', 'tools'), hint = el('div', 'hint', 'After the last one, the same answer repeats.');
+  w.append(el('div', '', 'This other code is not run. Choose what it gives back:'), el('div', 'mono hint', b.target + '()'));
+  let rows = [], each = false; const box = el('input'), lab = el('label', 'each'); box.type = 'checkbox'; lab.append(box, 'A different answer each time');
+  const set = () => {
+    const r = rows.map(x => x.read()); delete over[b.id]; bad.delete(b.id);
+    if (r.includes(null)) bad.add(b.id); else if (each) over[b.id] = r; else if (r[0].mode !== 'dummy') over[b.id] = r[0];
+  };
+  const changed = () => { remember('answer ' + b.id); edited(); set(); compute(); };
+  const build = answers => {
+    rows = answers.map((o, i) => { const r = answerRow(b, each ? i : null, changed); r.write(o); return r; });
+    list.replaceChildren(...rows.map(r => r.w)); box.checked = each; tools.hidden = hint.hidden = !each; del.disabled = rows.length < 2;
+  };
+  const now = () => rows.map(x => x.read() || { mode: 'dummy' });
+  box.onchange = () => { const a = now(); each = box.checked; build(each ? [a[0], { mode: 'dummy' }] : [a[0]]); changed(); };
+  add.onclick = () => { build([...now(), { mode: 'dummy' }]); changed(); }; del.onclick = () => { build(now().slice(0, -1)); changed(); };
+  evalOver[b.id] = o => { each = Array.isArray(o); build(each ? o : [o]); set(); };
+  tools.append(add, del); w.append(list, tools, hint); if (inLoop) w.append(lab);
+  build([null]); return w;
+}
+
+/* ---------- input sets ---------- */
+function load(values, overrides) {
+  for (const p of D.params) { texts[p.name] = fieldText(values[p.name], p); fields[p.name].f.value = texts[p.name]; }
+  for (const id in evalOver) evalOver[id]((overrides || {})[id]);
+  sel = null; base = null; place = {}; run = null; manual.clear(); setTab('values', true); compute(); if (autoFit && shell) fit();   // always starts at the start: nothing has run yet
+}
+function compute() {
+  clearTimeout(wait); stop(); inputs = {};
+  if (run) { const id = cur && run.steps[cur - 1].id; place = { end: cur >= N(), id, nth: run.steps.slice(0, cur).filter(s => s.id === id).length, path: run.steps.slice(0, cur).map(s => s.id) }; }   // stay at the same point after an edit
+  for (const n of NAMES) {
+    const { msg, p, opts } = fields[n]; msg.className = 'msg'; msg.textContent = ''; bad.delete('in:' + n);
+    try { inputs[n] = QA.parseField(texts[n], p.type); if (!QA.fits(inputs[n], p.type)) { msg.className = 'msg soft'; msg.textContent = `This is not ${p.type.replace('?', ' or ' + rep(null))}. The real function may react differently.`; } }
+    catch (e) { const d = fieldText(D.examples[0].values[n], p); msg.textContent = texts[n].trim() ? 'This value is not valid. ' + e.message : 'Type a value, for example ' + (d.length > 40 ? rep([]) : d); bad.add('in:' + n); }
+    fields[n].f.setAttribute('aria-invalid', bad.has('in:' + n));
+    for (const o of opts.children) o.setAttribute('aria-pressed', o.dataset.v === texts[n]);
+  }
+  run = bad.size ? null : QA.run(C, inputs, { overrides: over });
+  cur = 0;
+  if (run && place.end) cur = N(); else if (run && place.id) { let k = 0; cur = run.steps.findIndex(s => s.id === place.id && ++k === place.nth) + 1; if (!cur) while (cur < N() && run.steps[cur].id === place.path[cur]) cur++; }   // the step is gone: stop where the two runs part
+  syncFold();
+  makeStory(); draw(); if (run) good = { inputs, over: JSON.stringify(QA.encode(over)), run }; saved = { texts: { ...texts }, over: JSON.stringify(QA.encode(over)), set: curSet };
+}
+/* every change to values or answers can be undone; quick typing in one place counts as one change */
+let lastEdit = [0, ''];
+function remember(what) { const t = Date.now(); if (saved && (what !== lastEdit[1] || t - lastEdit[0] > 1500)) { undos.push(saved); if (undos.length > 50) undos.shift(); if (run || !base) base = good; } lastEdit = [t, what]; $('undo').hidden = !undos.length; }
+function undo() {
+  const s = undos.pop(); if (!s) return; lastEdit = [0, '']; $('undo').hidden = !undos.length;
+  for (const n of NAMES) { texts[n] = s.texts[n]; fields[n].f.value = texts[n]; } const o = QA.decode(JSON.parse(s.over)); for (const id in evalOver) evalOver[id](o[id]);
+  curSet = s.set; showSet(); base = null; sel = null; compute();
+}
+function edited() { if (!String(curSet).startsWith('own')) { curSet = 'own:' + curSet; showSet(); } }
+function showSet() { const s = $('sets'), [a, b] = String(curSet).split(':'); if (a === 'own') s.querySelector('[value=own]').textContent = (D.examples[b] ? D.examples[b].label : 'Random values') + ', edited'; s.value = a; }
+
+/* ---------- stepping ---------- */
+const N = () => run ? run.steps.length : 0;
+/* what is folded: branches open when the run takes them and stay open, a loop is open until its last round. The user's own choice wins */
+const manual = new Map(), peek = new Set();
+function syncFold() {
+  const act = run && cur ? run.steps[cur - 1] : null, open = new Set(); if (act) for (let i = 0; i < cur; i++) for (const k of PATH[run.steps[i].id]) open.add(k);
+  if (act && act.branch === 'body' && B[act.id].kind === 'loop') open.add(act.id);
+  for (const k of open) if (B[k] && B[k].kind === 'loop' && !(act.id === k && act.branch === 'body') && !PATH[act.id].includes(k)) open.delete(k);
+  for (const k of foldable) (manual.has(k) ? manual.get(k) : open.has(k) || peek.has(k)) ? shut.delete(k) : shut.add(k);
+}
+function reveal(id) { for (const k of PATH[id]) { if (manual.get(k) === false) manual.delete(k); peek.add(k); } syncFold(); }
+function go(n, animate) {
+  if (!run) return; n = Math.max(0, Math.min(N(), n)); const forward = n === cur + 1; cur = n; sel = null; endMorph(); const lines = intro && n ? leaveIntro() : null;
+  if (tab !== 'story') setTab(!n ? 'values' : n === N() ? 'result' : 'step', true);   // the panel follows the run
+  peek.clear(); syncFold(); draw(); steady(); follow(); if (lines) return morph(lines);
+  if (animate && forward && !calm) fly(run.steps[n - 1], n > 1 ? run.steps[n - 2] : null);
+}
+function nextStop() { if (!run) return; stop(); let i = cur; while (i < N() && !breaks.has(run.steps[i].id)) i++; go(i < N() ? i + 1 : N()); }
+const stopId = id => { let b = B[id]; while (b.kind === 'try' || b.kind === 'group') b = b.body[0]; return b.id; };   // a frame has no step of its own: stop at the first one inside
+function toggleBreak(id) { id = stopId(id); breaks.has(id) ? breaks.delete(id) : breaks.add(id); draw(); }
+function pick(id) { stop(); sel = id; setTab('step', true); draw(); }
+function stop() { clearTimeout(timer); timer = null; }
+function play() {
+  if (timer) { stop(); return draw(); } if (!run) return; if (cur >= N()) go(0);
+  const tick = () => { timer = 1; go(cur + 1, true); if (cur >= N() || breaks.has(run.steps[cur - 1].id)) { stop(); return draw(); } timer = setTimeout(tick, +$('speed').value + (endMorph.on ? 1300 : 0)); }; timer = setTimeout(tick, 60); draw();
+}
+function fly(st, before) {                            // the value travels along the wires into the module
+  const paths = st.via.map(k => wireEl[k]).filter(Boolean); if (!paths.length) return;
+  const t = el('div', 'token', before ? (before.changed.length ? before.changed.at(-1) + ' = ' + brief(before.after[before.changed.at(-1)]) : before.branch ? label(B[before.id], before.branch) : '●') : plural(NAMES.length, 'input'));
+  board.querySelectorAll('.token').forEach(x => x.remove()); board.append(t);
+  const lens = paths.map(p => p.getTotalLength()), sum = lens.reduce((a, b) => a + b, 0), my = ++anim, t0 = performance.now(), ms = Math.min(700, 300 + sum * .5);
+  const f = now => { if (my !== anim) return t.remove(); const q = Math.min(1, (now - t0) / ms); let d = q * sum, i = 0; while (i < lens.length - 1 && d > lens[i]) d -= lens[i++];
+    const p = paths[i].getPointAtLength(d); t.style.left = p.x + 'px'; t.style.top = p.y + 'px'; q < 1 ? requestAnimationFrame(f) : t.remove(); };
+  requestAnimationFrame(f);
+}
+const label = (b, k) => (b.labels && b.labels[k]) || k;
+const short = (k, vars) => k + ' = ' + rep(vars[k]);
+
+/* ---------- layout: boxes know their width, and height above/below the main wire ---------- */
+const PORT = 24, GAP = 42, LEAD = 78, P = 16;
+let wires, labs, frames, chips, dots, pos, wireEl = {}, tails = {}, heads = {}, avail = 0;
+// a wrapped sequence ends on a lower row: its tail leads back up to where the next wire starts
+const W = (key, pts, cls) => wires.push({ key, pts: (tails[pts[0]] || []).concat(pts, heads[pts.at(-1)] || []), cls });
+const inside = (used, make) => { avail -= used; const r = make(); avail += used; return r; };
+function modL(id) { const m = els[id].m, w = m.offsetWidth, h = m.offsetHeight; return { w, up: PORT, dn: h - PORT, place: (x, y) => { pos[id] = [x, y - PORT]; } }; }
+function seqL(list) {
+  const it = list.map(L), max = Math.max(avail, 240), rows = [[]]; let rw = 0;
+  it.forEach((l, n) => { if (rows.at(-1).length && rw + l.w > max) { rows.push([]); rw = 0; } rows.at(-1).push({ l, id: list[n].id }); rw += l.w + GAP; });
+  const wide = r => r.reduce((a, i) => a + i.l.w, 0) + GAP * Math.max(0, r.length - 1), up = r => Math.max(0, ...r.map(i => i.l.up)), dn = r => Math.max(0, ...r.map(i => i.l.dn));
+  const ys = [0]; rows.slice(1).forEach((r, n) => ys.push(ys[n] + dn(rows[n]) + 46 + up(r)));
+  const many = rows.length > 1, pad = many ? 30 : 0, w = Math.max(...rows.map(wide)) + 2 * pad;
+  return { w, up: up(rows[0]), dn: ys.at(-1) + dn(rows.at(-1)), place(x0, y0) {
+    let prev = null; if (many) heads[[x0, y0]] = [[x0 + pad, y0]];
+    rows.forEach((r, n) => { const y = y0 + ys[n]; let x = x0 + pad;
+      r.forEach((i, k) => {
+        const turn = n && prev && y0 + ys[n - 1] + dn(rows[n - 1]) + 25;
+        if (prev) W(prev.id + '>' + i.id, k ? [[prev.x, prev.y], [x, y]] : [[prev.x, prev.y], [prev.x + 11, prev.y], [prev.x + 11, turn], [x0 + 6, turn], [x0 + 6, y], [x, y]]);
+        i.l.place(x, y); prev = { id: i.id, x: x + i.l.w, y }; x += i.l.w + GAP;
+      }); });
+    if (many) tails[[x0 + w, y0]] = [...(tails[[prev.x, prev.y]] || []), [prev.x, prev.y], [x0 + w - 6, prev.y], [x0 + w - 6, y0]];
+  } };
+}
+const LEAF = { raise: '✕ stops', return: '✓ returns', continue: '↷ next round', break: '⇥ leaves the loop' };
+function chipL(key) { const s = partOf(key), t = s.length === 1 && LEAF[s[0].kind] || plural(count(s), 'step'), w = t.length * 7 + 22; return { w, up: 14, dn: 14, place: (x, y) => chips.push({ key, t, x, y: y - 14, w }) }; }
+function L(b) {
+  if (b.kind === 'if' || b.kind === 'switch') return branchL(b);
+  if (!CONT.includes(b.kind) || shut.has(b.id)) return modL(b.id);
+  return b.kind === 'loop' ? loopL(b) : frameL(b);
+}
+function branchL(b) {
+  const h = modL(b.id), ps = QA.parts(b).map(([k, list]) => { const key = b.id + '#' + k; return { key, k, list, end: QA.endsSeq(list), l: shut.has(key) ? chipL(key) : inside(QA.endsSeq(list) ? 60 : 310, () => seqL(list)) }; });
+  const main = ps.find(p => !p.end && p.list.length) || ps.find(p => !p.end) || ps[0], rest = ps.filter(p => p !== main);
+  const lab = (p, x, y) => labs.push({ key: p.key, x, y, t: label(b, p.k), fold: foldable.includes(p.key) });
+  if (!main.list.length && rest.length === 1 && rest[0].end) {   // guard: "if …: stop" hangs below the test
+    const g = rest[0], w = Math.max(h.w, 34 + g.l.w), gy = h.dn + 32 + g.l.up;
+    return { w, up: h.up, dn: gy + g.l.dn, place(x, y) {
+      h.place(x, y); g.l.place(x + 34, y + gy); W(g.key, [[x + 15, y + h.dn], [x + 15, y + gy], [x + 34, y + gy]]); lab(g, x + 22, y + h.dn + 5);
+      W(main.key, [[x + h.w, y], [x + w + 1, y]]); lab(main, x + h.w + 11, y - 21);
+    } };
+  }
+  const LEAD = Math.max(78, 44 + 8 * Math.max(...ps.map(p => label(b, p.k).length + (foldable.includes(p.key) ? 2 : 0))));
+  const all = [main, ...rest], live = all.filter(p => !p.end), join = live.length > 1 || (live.length === 1 && live[0] !== main), inner = Math.max(...all.map(p => p.l.w));
+  let y0 = Math.max(main.l.dn, 6); main.y = 0;
+  for (const p of rest) { p.y = y0 + 30 + Math.max(p.l.up, 10); y0 = p.y + Math.max(p.l.dn, 8); }
+  const w = h.w + LEAD + inner + (join ? 28 : 0);
+  return { w, up: Math.max(h.up, main.l.up), dn: Math.max(h.dn, y0), place(x, y) {
+    h.place(x, y); const sx = x + h.w + LEAD, tx = x + h.w + 18, jx = x + w - 6;
+    for (const p of all) {
+      const py = y + p.y; p.l.place(sx, py); lab(p, tx + 8, py - 21);
+      W(p.key, p.y ? [[x + h.w, y], [tx, y], [tx, py], [sx, py]] : [[x + h.w, y], [sx, y]]);
+      if (!p.end) W(p.key + ':end', p.y ? [[sx + p.l.w, py], [jx, py], [jx, y], [x + w, y]] : [[sx + p.l.w, y], [x + w, y]]);
+    }
+    if (join) dots.push([jx, y, live.map(p => p.key + ':end')]);
+  } };
+}
+function loopL(b) {
+  const h = modL(b.id), body = inside(360, () => seqL(b.body)), up = Math.max(PORT, body.up) + 36, dn = Math.max(h.dn, body.dn) + 36, w = P + h.w + LEAD + body.w + 40 + P, end = QA.endsSeq(b.body);
+  return { w, up, dn, place(x, y) {
+    const hx = x + P, mx = hx + h.w / 2, bx = hx + h.w + LEAD, be = bx + body.w, x1 = be + 18, x2 = be + 40, top = y - up + 14, bot = y + dn - 14, k = b.id;
+    frames.push({ id: k, x, y: y - up, w, h: up + dn }); h.place(hx, y); body.place(bx, y);
+    W(k + '#body', [[hx + h.w, y], [bx, y]]); labs.push({ key: k + '#body', x: hx + h.w + 12, y: y - 21, t: label(b, 'body') === 'body' ? (b.each ? 'each' : 'yes') : label(b, 'body') });
+    if (!end) { W(k + '#body:end', [[be, y], [x1, y], [x1, bot], [mx, bot], [mx, y + h.dn]]); labs.push({ key: k + '#body:end', x: mx + 10, y: bot - 19, t: 'next round' }); }
+    if (!b.forever) { W(k + '#done', [[mx, y - PORT], [mx, top], [x2, top], [x2, y], [x + w, y]]); labs.push({ key: k + '#done', x: mx + 10, y: top + 2, t: 'done' }); }
+  } };
+}
+function frameL(b) {
+  const body = inside(50, () => seqL(b.body)), isTry = b.kind === 'try', hd = isTry && (b.handler || []).length ? inside(150, () => seqL(b.handler)) : null, fin = isTry && (b.finally || []).length ? seqL(b.finally) : null;
+  const inner = Math.max(body.w, hd ? 84 + hd.w : 0), hy = hd ? body.dn + 56 + hd.up : 0, jx0 = P + inner + (hd ? 22 : 0), w = jx0 + (fin ? GAP + fin.w : 0) + P;
+  const up = Math.max(body.up, fin ? fin.up : 0) + 32, dn = Math.max(body.dn, hd ? hy + hd.dn : 0, fin ? fin.dn : 0) + 16, end = QA.endsSeq(b.body), hend = hd && QA.endsSeq(b.handler);
+  return { w, up, dn, place(x, y) {
+    const k = b.id, jx = x + jx0, sep = y + body.dn + 29; frames.push({ id: k, x, y: y - up, w, h: up + dn, tab: b.title });
+    body.place(x + P, y); W(k + '#body', [[x, y], [x + P, y]]); const outX = fin ? jx : x + w;
+    if (!end) W(k + '#body:end', [[x + P + body.w, y], [outX, y]]);
+    if (hd) { const hx = x + P + 84; hd.place(hx, y + hy); W(k + '#catch', [[x + P + body.w, sep], [x + P + 12, sep], [x + P + 12, y + hy], [hx, y + hy]], 'dash'); labs.push({ key: k + '#catch', x: x + P + 20, y: y + hy - 21, t: 'on error' });
+      if (!hend) { W(k + '#catch:end', [[hx + hd.w, y + hy], [jx, y + hy], [jx, y]].concat(fin ? [] : [[x + w, y]])); dots.push([jx, y, [k + '#catch:end', k + '#body:end']]); } }
+    if (fin) { W(k + '#finally', [[jx, y], [jx + GAP, y]]); fin.place(jx + GAP, y); labs.push({ key: k + '#finally', x: jx + 3, y: y - 21, t: 'always' }); if (!QA.endsSeq(b.finally)) W(k + '#finally:end', [[jx + GAP + fin.w, y], [x + w, y]]); }
+  } };
+}
+function pathD(pts) {
+  pts = pts.filter((p, i) => !i || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]); let d = 'M' + pts[0];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]], u = Math.hypot(b[0] - a[0], b[1] - a[1]), v = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(9, u / 2, v / 2);
+    d += `L${b[0] + (a[0] - b[0]) * r / u} ${b[1] + (a[1] - b[1]) * r / u}Q${b} ${b[0] + (c[0] - b[0]) * r / v} ${b[1] + (c[1] - b[1]) * r / v}`;
+  }
+  return pts.length > 1 ? d + 'L' + pts.at(-1) : d;
+}
+
+/* ---------- drawing ---------- */
+function valueText(b, st) {                           // what a module did, in a few words
+  if (st.error) return st.error.name;
+  if (b.kind === 'break' || b.kind === 'continue') return KIND[b.kind].toLowerCase();
+  if (b.kind === 'if' || b.kind === 'switch') return label(b, st.branch);
+  if (b.kind === 'loop') return st.branch === 'done' ? 'done after ' + plural(st.round - 1, 'round') : 'round ' + st.round + (st.of !== null ? ' of ' + st.of : '');
+  if (b.kind === 'return') return b.implicit || st.out === undefined ? 'nothing returned' : brief(st.out);
+  if (b.kind === 'call') return (b.writes || [])[0] ? b.writes[0] + ' = ' + brief(st.ret) : st.ret === null || st.ret === undefined ? 'done' : brief(st.ret);
+  const ks = (b.writes || []).filter(k => k in st.after); return (ks.length ? ks : st.changed).map(k => k + ' = ' + brief(st.after[k])).join(', ') || 'no change';
+}
+function layout() {
+  wires = []; labs = []; frames = []; chips = []; dots = []; pos = {};
+  tails = {}; heads = {}; avail = wrapW;
+  // the main flow wraps into rows, so a long function fills the page instead of one thin strip
+  const X0 = 66, items = C.flow.map(b => ({ id: b.id, l: L(b) })), rows = [[]], v = $('view');
+  let rw = 0; for (const i of items) { if (rows.at(-1).length && rw + i.l.w > wrapW) { rows.push([]); rw = 0; } rows.at(-1).push(i); rw += i.l.w + GAP; }
+  // the shell always fills the visible area, so the function encloses everything that happens in it
+  const inner = Math.max(...rows.map(r => r.reduce((a, i) => a + i.l.w + GAP, -GAP))), left = 28, right = Math.max(X0 + inner + 38, v.clientWidth / zoom - 28), sig = els.__in.m;
+  sig.style.width = right - left + 'px'; pos.__in = [left, 14]; const base = 14 + sig.offsetHeight;
+
+  let bottom = base + 6, prev = null;
+  for (const row of rows) {
+    const y = bottom + 30 + Math.max(...row.map(i => i.l.up)); let x = X0;
+    for (const i of row) {
+      if (!prev) W('__in>' + i.id, [[X0 - 22, base], [X0 - 22, y], [X0, y]]);
+      else W(prev.id + '>' + i.id, x === X0 ? [[prev.x, prev.y], [prev.x + 20, prev.y], [prev.x + 20, bottom + 8], [X0 - 22, bottom + 8], [X0 - 22, y], [X0, y]] : [[prev.x, y], [x, y]]);
+      i.l.place(x, y); prev = { id: i.id, x: x + i.l.w, y }; x += i.l.w + GAP;
+    }
+    bottom = y + Math.max(...row.map(i => i.l.dn)) + 14;
+  }
+  const end = Math.max(bottom + 26, (v.clientHeight - 14) / zoom);
+  shell = { left, right, top: 14, end, sigH: base - 14 }; size.w = right + 28; size.h = end + 13 / zoom;
+}
+function steady() {                                   // the picture keeps its size; it only shrinks when an opened part is too wide, and comes back after
+  if (!autoFit) return; const v = $('view'), w = v.clientWidth;
+  if (size.w * zoom > w + 1) return fit(true);
+  if (zoom < home) { const z = zoom; wrapW = w / home - 132; zoom = home; layout(); if (size.w * zoom > w + 1) { zoom = z; wrapW = w / z - 132; } draw(); }
+}
+function fit(keep) {                                  // largest zoom at which the wrapped circuit is fully visible
+  const v = $('view'); $('space').style.width = $('space').style.height = 0; const w = v.clientWidth, h = v.clientHeight; if (!w) return; autoFit = true;
+  const at = z => { wrapW = w / z - 132; zoom = z; layout(); return [size.w * z <= w + 1, size.h * z <= h + 1]; }; let best = 0, low = Infinity;
+  for (let i = 20; i >= 12; i--) { const z = i / 20, [a, b] = at(z); if (a && (b || keep === true) && z >= .8) { best = z; break; } if (a && z <= 1 && (z >= .8 ? size.h * z < low : !best)) { best = z; low = size.h * z; } }   // too long: keep it readable and scroll down
+  at(best || .65); if (keep !== true) home = zoom; draw(); if (keep !== true) v.scrollTo(0, 0);
+}
+const size = { w: 0, h: 0 }; let shell, home = 1;
+function draw() {
+  const done = run ? run.steps.slice(0, cur) : [], latest = {}, times = {}, atEnd = !!run && cur === N(), act = cur ? done.at(-1) : null;
+  done.forEach(s => { latest[s.id] = s; times[s.id] = (times[s.id] || 0) + 1; });
+  const ranIn = list => { let t = false; QA.walk(list, x => { if (latest[x.id]) t = true; }); return t; };
+  const touched = id => !!latest[id] || ((B[id].kind === 'group' || B[id].kind === 'try') && QA.parts(B[id]).some(p => ranIn(p[1])));
+  const cls = (m, o) => { for (const c in o) m.classList.toggle(c, !!o[c]); };
+  for (const n of NAMES) { args[n].v.textContent = bad.has('in:' + n) ? '?' : brief(inputs[n]); args[n].a.classList.toggle('bad', bad.has('in:' + n)); args[n].a.hidden = NAMES.length > 4 && NAMES.indexOf(n) > 2 && !bad.has('in:' + n); }
+  for (const n of NAMES) { const f = fields[n].f; f.style.height = 'auto'; f.style.height = Math.min(140, f.scrollHeight + 2) + 'px'; }
+  for (const id in B) {
+    const b = B[id], e = els[id], st = latest[id], show = !hidden(id) && !((b.kind === 'group' || b.kind === 'try') && !shut.has(id));
+    e.m.style.display = show ? '' : 'none'; if (!show) continue;
+    const isNow = act && act.id === id, fl = isNow && !!act.error, t = touched(id);
+    cls(e.m, { ran: t && !fl, now: isNow && !fl, fail: fl, unused: atEnd && !t, sel: sel === id });
+    e.m.classList.toggle('caught', !!(st && st.error && !isNow)); const inHere = act && !isNow && shut.has(id) && PATH[act.id].includes(id); if (inHere) e.m.classList.add('now'); if (e.by) { const F = b.framework, o = st && st.source === 'yours'; e.by.textContent = b.kind !== 'call' ? 'done by ' + F.name : (F ? F.name + ' · ' : '') + (o ? (st.error ? 'set to fail' : 'your answer') : 'dummy answer'); }
+    const txt = st ? valueText(b, st) : ''; e.h.setAttribute('aria-label', [b.title, kindOf(b), txt, fl ? 'failed here' : isNow ? 'current step' : ''].filter(Boolean).join(', ')); e.v.textContent = txt + (times[id] > 1 && b.kind !== 'loop' ? `  (×${times[id]})` : ''); e.v.title = txt;
+    if (e.ln) { const r = b[view.key]; e.ln.textContent = !r ? '' : isNow ? (r[0] === r[1] ? 'line ' + r[0] : 'lines ' + r.join('–')) : r[0]; e.ln.setAttribute('aria-pressed', breaks.has(stopId(id))); e.ln.setAttribute('aria-label', 'Breakpoint at line ' + (r ? r[0] : '')); }
+    if (e.inside) e.inside.textContent = shut.has(id) ? '▸ ' + plural(count(b.body) + count(b.handler || []) + count(b.finally || []), 'step') + ' inside' : '▾ hide inside';
+  }
+  for (const id in fakes) { const o = over[id], a = o && [].concat(o); fakes[id].textContent = bad.has(id) ? 'fix this' : !o ? 'dummy' : Array.isArray(o) ? 'changes' : a[0].mode === 'throw' ? 'fails' : 'my answer'; fakes[id].className = bad.has(id) ? 'err' : !o ? '' : !Array.isArray(o) && a[0].mode === 'throw' ? 'err' : 'mine'; }
+  { const n = Object.keys(fakes).length, k = Object.values(fakes).filter(f => f.className).length, f = Object.values(fakes).filter(f => f.className === 'err').length; $('fakeSum').textContent = 'Answers from other code: ' + (k ? `${k} of ${n} changed` + (f ? `, ${f} ${f > 1 ? 'fail' : 'fails'}` : '') : `${n} dummy`); }
+  ready(atEnd); layout();
+  for (const id in pos) { els[id].m.style.left = pos[id][0] + 'px'; els[id].m.style.top = pos[id][1] + 'px'; }
+  Object.assign(els.__shell.style, { left: shell.left + 'px', top: shell.top + 'px', width: shell.right - shell.left + 'px', height: shell.end - shell.top + 'px' });
+  const lost = board.contains(document.activeElement) && document.activeElement.dataset.k;
+  board.querySelectorAll('.frame,.tab,.lab,.chip,.port,.exit').forEach(x => x.remove());
+  const hot = new Set(), now = new Set(act && !atEnd ? act.via : []); done.forEach(s => s.via.forEach(k => hot.add(k)));
+  const ns = 'http://www.w3.org/2000/svg', svg = $('wires'); svg.replaceChildren(); wireEl = {};
+  const rank = w => now.has(w.key) ? 2 : hot.has(w.key) ? 1 : 0;
+  { const w = act && wires.find(x => /#catch$/.test(x.key) && hot.has(x.key)), i = w ? done.findIndex(s => s.via.includes(w.key)) : 0, t = i > 0 && done[i - 1].id;   // an error leaves from the box that failed
+    if (t && pos[t]) { const x = pos[t][0] + els[t].m.offsetWidth - 34; w.pts = [[x, pos[t][1] + els[t].m.offsetHeight], [x, w.pts[0][1]], ...w.pts.slice(1)]; } }
+  wires.sort((p, q) => rank(p) - rank(q)).forEach(w => { const e = document.createElementNS(ns, 'path'); e.setAttribute('d', pathD(w.pts)); e.setAttribute('class', 'w ' + (w.cls || '') + ['', ' hot', ' now'][rank(w)]); svg.append(e); wireEl[w.key] = e; });
+  dots.forEach(([cx, cy, k]) => { const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 5); c.setAttribute('class', 'dot' + ((k || []).some(x => hot.has(x)) ? ' hot' : '')); svg.append(c); });
+  const put = (e, x, yy) => { e.style.left = x + 'px'; e.style.top = yy + 'px'; board.append(e); return e; };
+  frames.forEach(r => { const e = put(el('div', 'frame' + (act && !atEnd && PATH[act.id].includes(r.id) ? ' busy' : '')), r.x, r.y); e.style.width = r.w + 'px'; e.style.height = r.h + 'px'; if (r.tab) { const t = put(el('button', 'tab', '▾ ' + r.tab), r.x + 10, r.y + 5); t.dataset.k = r.id; t.onclick = () => fold(r.id); } });
+  labs.forEach(l => { const o = l.fold && !shut.has(l.key), e = put(el(o ? 'button' : 'span', 'lab' + (hot.has(l.key) ? ' hot' : ''), l.t + (o ? ' ▾' : '')), l.x, l.y); if (o) { e.title = 'Show or hide this path'; e.dataset.k = l.key; e.setAttribute('aria-expanded', !shut.has(l.key)); e.onclick = () => fold(l.key); } });
+  chips.forEach(c => { const inside = []; QA.walk(partOf(c.key), x => inside.push(x.id)); const e = put(el('button', 'chip' + (ranIn(partOf(c.key)) ? ' ran' : '') + (act && !atEnd && inside.includes(act.id) ? ' now' : '') + (inside.some(x => breaks.has(x)) ? ' stop' : ''), c.t), c.x, c.y); e.style.minWidth = c.w + 'px'; e.title = 'Show these boxes'; e.dataset.k = c.key; e.onclick = () => fold(c.key); });
+  // values enter through the left wall, and the result (or the error) leaves through the right one
+  const inY = shell.top + shell.sigH / 2, far = Math.max(size.w, $('view').clientWidth / zoom), line = (pts, c) => { const e = document.createElementNS(ns, 'path'); e.setAttribute('d', pathD(pts)); e.setAttribute('class', 'w ' + c); svg.append(e); };
+  if (NAMES.length) { line([[0, inY], [shell.left, inY]], run ? 'hot' : 'bad'); put(el('i', 'port ' + (run ? 'ok' : 'err')), shell.left, inY); }
+  if (atEnd && act && pos[act.id]) {
+    const m = els[act.id].m, [mx, my] = pos[act.id], y = my + m.offsetHeight + 13, x = mx + m.offsetWidth - 34, t = run.outcome.t, good = t === 'return', pts = [[x, my + m.offsetHeight], [x, y], [far, y]], room = shell.right - 16 - x - 24;
+    line(pts, 'under'); line(pts, good ? 'hot' : 'bad'); put(el('i', 'port ' + (good ? 'ok' : 'err')), shell.right, y);
+    if (room > 60) { const e = put(el('span', 'exit' + (good ? '' : ' err'), good ? 'return ' + (act.out === undefined ? '' : brief(act.out)) : t === 'raise' ? run.outcome.error.name : 'too many steps'), shell.right - 16, y); e.style.maxWidth = room + 'px'; e.title = e.textContent; }
+  }
+  if (lost) { const e = [...board.querySelectorAll('[data-k]')].find(x => x.dataset.k === lost) || els[lost.split('#')[0]].h; e.focus({ preventScroll: true }); }
+  $('fold').textContent = shut.size ? 'Expand all' : 'Collapse all';
+  scale(); if (act) placeTag(els[act.id]); player(act, atEnd); showResult(act, atEnd); showStep(act, latest, times, atEnd, done); showStory(); showCodeAt(act, done, atEnd);
+}
+function legend() {                                   // in Help: the kinds of box this function has
+  const seen = {}; for (const b of Object.values(B)) if (!b.implicit && b.kind !== 'group' && b.kind !== 'try') seen[KIND[b.kind]] = b.kind;
+  $('legend').replaceChildren(...Object.entries(seen).map(([t, k]) => { const s = el('span', k); s.append(el('span', 'ic', ICON[k]), t); return s; }));
+  const F = Object.values(B).find(b => b.framework); if (F) $('legend').append(el('span', '', `“${F.framework.name}”: done by ${F.framework.name}, not written in this function`));
+}
+function ready(atEnd) {                                // the top of Values: where the run is
+  const r = $('ready'), few = NAMES.length <= 4; r.replaceChildren(); if (!run) return;
+  if (atEnd) { const l = el('button', 'link', base ? 'See what changed' : 'See the result'); l.onclick = () => setTab('result'); const o = run.outcome; r.append(el('b', o.t === 'return' ? '' : 'err', o.t === 'limit' ? 'Too many steps to show' : o.t === 'return' ? 'Returned ' + (o.value === undefined ? 'nothing' : brief(o.value)) : outcomeText(run)), l); }
+  else if (cur) r.append(el('b', '', `Paused at step ${cur} of ${N()}`), 'Change a value and the run stays here, if it still gets here.');
+  else r.append(el('b', '', 'Nothing has run yet'), (intro ? 'The first step turns this code into a circuit. Then each press runs one box and shows what it did. Pick an example' : 'Each press of “Run first step” runs one box and shows what it did. Pick an example') + (few ? ' or change a value first, if you like.' : ' first, if you like.'));
+}
+function scale() { board.style.transform = `scale(${zoom})`; $('space').style.width = size.w * zoom + 'px'; $('space').style.height = size.h * zoom + 'px'; }
+function fold(k) { manual.set(k, shut.has(k)); peek.delete(k); syncFold(); draw(); steady(); }
+
+function player(act, atEnd) {
+  $('prev').hidden = !cur; $('last').hidden = atEnd; $('last').disabled = $('next').disabled = $('play').disabled = !run;
+  $('next').textContent = timer ? 'Pause' : !cur ? 'Run first step' : atEnd ? 'Start again' : 'Next step'; $('stopNext').hidden = !breaks.size || atEnd; $('stopNext').disabled = !run;
+  $('play').textContent = timer ? '❚❚ Pause' : '▶ Play';
+  const s = $('seek'); s.max = N(); s.value = cur; s.disabled = !run; const n = $('now'); n.replaceChildren();
+  if (!run) return n.append(fixLink());
+  const paused = act && !atEnd && !timer && breaks.has(act.id) && B[act.id][view.key], t = el('b', '', paused ? 'Paused after line ' + paused[1] : act ? B[act.id].title : ''); n.append(el('span', '', cur ? `Step ${cur} of ${N()}` : plural(N(), 'step') + ', none run yet'), t);
+  if (act && act.rounds.length) n.append(el('span', '', act.rounds.map(r => `round ${r.n}${r.of !== null ? ' of ' + r.of : ''}`).join(', ')));
+  s.setAttribute('aria-valuetext', n.textContent);
+}
+/* ---------- why did I get this result: what the last edit changed, and what a failing step used ---------- */
+let good = null, base = null;                         // good: the last run that could be read; base: the run before the last edit
+const notHandled = o => o.t === 'raise' && !o.error.qa && !isJS;
+const outcomeText = r => { const o = r.outcome, b = B[r.steps[r.steps.length - 1].id]; return o.t === 'return' ? 'returned ' + (o.value === undefined ? 'nothing' : brief(o.value)) : notHandled(o) ? 'the circuit cannot handle these values' : o.error.name + (o.error.message ? ': ' + o.error.message : ''); };
+function diffs(a, b, name) {                          // the smallest places where two values differ: [name, before, after]
+  if (QA.same(a, b)) return [];
+  const list = Array.isArray(a) && Array.isArray(b) && a.length === b.length;
+  if (!list && !(isObj(a) && isObj(b))) return [[name, a, b]];
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap(k => !(k in a) ? [[join(name, k, list), undefined, b[k], 'new']] : !(k in b) ? [[join(name, k, list), a[k], undefined, 'gone']] : diffs(a[k], b[k], join(name, k, list)));
+}
+const join = (n, k, list) => list ? `${n}[${k}]` : n ? n + '.' + k : k;
+const boxLink = id => { const l = el('button', 'link', B[id].title); l.onclick = () => pick(id); return l; };
+function diffRows(rows) {
+  const g = el('div', 'dif'); rows.slice(0, 4).forEach(([n, a, b, how]) => { const d = el('div'); if (n) d.append(el('code', '', n), ' '); d.append(el('span', 'was', how === 'new' ? 'not there' : brief(a)), ' → ', el('b', '', how === 'gone' ? 'gone' : brief(b))); g.append(d);
+    if (Array.isArray(a) && Array.isArray(b) && brief(a) === brief(b)) d.append(' (different values)'); });
+  if (rows.length > 4) g.append(el('div', 'muted', `and ${rows.length - 4} more`)); return g;
+}
+function pathDiff(a, b) {                             // null when both runs took exactly the same path
+  const key = r => r.steps.map(s => s.id + ' ' + (s.branch || '') + (s.error ? ' !' : '')).join('\n'); if (key(a) === key(b)) return null;
+  const ids = r => [...new Set(r.steps.map(s => s.id))].filter(id => !B[id].implicit), A = ids(a), Z = ids(b), fresh = Z.filter(x => !A.includes(x)), gone = A.filter(x => !Z.includes(x)), out = [];
+  const say = (list, end) => { if (!list.length) return; const p = el('div'); list.slice(0, 2).forEach((id, i) => p.append(i ? ', ' : '', boxLink(id))); if (list.length > 2) p.append(` and ${list.length - 2} more`); p.append(' ' + end(list.length)); out.push(p); };
+  say(fresh, n => n > 1 ? 'now run' : 'now runs'); say(gone, n => n > 1 ? 'no longer run' : 'no longer runs');
+  if (!out.length) {
+    const once = (r, id) => { const s = r.steps.filter(x => x.id === id); return s.length === 1 ? s[0] : null; };
+    const turn = Z.find(id => { const x = once(a, id), y = once(b, id); return x && y && x.branch !== y.branch; });
+    const p = el('div'); if (turn) p.append(boxLink(turn), ` now says ${valueText(B[turn], once(b, turn))}, was ${valueText(B[turn], once(a, turn))}`);
+    else p.append(a.steps.length !== b.steps.length ? `the same boxes, in ${b.steps.length} steps instead of ${a.steps.length}` : 'the same boxes, with other choices inside a loop or call'); out.push(p);
+  }
+  return out;
+}
+function showDelta(atEnd) {
+  const box = $('delta'); box.replaceChildren(); if (!run || !atEnd || !base) return;
+  const row = (t, ...x) => { const d = el('div', 'dr'), v = el('div'); v.append(...x); d.append(el('b', 'dk', t), v); box.append(d); };
+  const now = JSON.stringify(QA.encode(over)), edits = NAMES.flatMap(n => diffs(base.inputs[n], inputs[n], n)), was = QA.decode(JSON.parse(base.over)), answers = Object.keys(owns).filter(id => JSON.stringify(QA.encode({ x: was[id] || null })) !== JSON.stringify(QA.encode({ x: over[id] || null })));
+  if (!edits.length && (!answers.length || now === base.over)) return;
+  const say = o => !o ? 'dummy answer' : Array.isArray(o) ? 'a different answer each time' : o.mode === 'throw' ? 'fails with ' + o.type : o.mode === 'value' ? 'my answer, ' + brief(o.value) : 'dummy answer', what = [];
+  if (edits.length) what.push(diffRows(edits)); answers.forEach(id => { const d = el('div'); const x = say(was[id]), y = say(over[id]); d.append(boxLink(id), ': ', ...(x === y ? [y + ' (changed)'] : [el('span', 'was', x), ' → ', el('b', '', y)])); what.push(d); });
+  row('You changed', ...what);
+  const a = base.run, b = run;
+  if (a.outcome.t === 'limit' || b.outcome.t === 'limit') return row('Result', 'Not compared, because one of the two runs was cut off at the step limit.');
+  const returned = a.outcome.t === 'return' && b.outcome.t === 'return', x = outcomeText(a), y = outcomeText(b), res = returned ? diffs(a.outcome.value, b.outcome.value, '') : x === y ? [] : [1];
+  const path = pathDiff(a, b), sent = QA.same(a.calls.map(c => [c.id, c.args]), b.calls.map(c => [c.id, c.args])) ? [] : [...new Set(b.calls.filter(c => !QA.same(a.calls.filter(q => q.id === c.id).map(q => q.args), b.calls.filter(q => q.id === c.id).map(q => q.args)) && a.calls.some(q => q.id === c.id)).map(c => c.id))];
+  const side = NAMES.flatMap(n => { const p = [base.inputs[n], a.inputsAfter[n]], q = [inputs[n], b.inputsAfter[n]]; return QA.same(p[0], p[1]) && QA.same(q[0], q[1]) ? [] : diffs(p[1], q[1], n); });
+  if (!res.length && !path && !sent.length && !side.length) return row('Result', 'Same result, same path.');
+  if (!res.length) row('Result', 'Same result.'); else if (returned) row('Result', diffRows(res)); else row('Result', el('span', 'was', x), ' → ', el('b', b.outcome.t === 'raise' ? 'err' : '', y));
+  row('Path', ...(path || ['Same path.']));
+  if (sent.length) { const d = el('div'); sent.slice(0, 3).forEach((id, i) => d.append(i ? ', ' : '', boxLink(id))); if (sent.length > 3) d.append(` and ${sent.length - 3} more`); d.append(' received other values'); row('Other code', d); }
+  if (side.length) row('Your input', el('div', '', 'The function leaves it different:'), diffRows(side));
+}
+/* the values a step read, each with a way back to where it came from */
+function readsOf(b, s) {                              // what the build measured, plus what the circuit lists
+  return [...new Set([...(D.reads || {})[b.id] || [], ...(b.reads || []).flatMap(k => k in s.before ? [k] : Object.keys(s.before).filter(x => x.startsWith(k + '.')))])].filter(k => k in s.before);
+}
+function usedBy(i) {
+  const s = run.steps[i], b = B[s.id], listed = readsOf(b, s);
+  if (!listed.length) return null; const g = el('div', 'used');
+  listed.slice(0, 12).forEach(k => {
+    let j = i - 1; while (j >= 0 && !run.steps[j].changed.includes(k) && !(B[run.steps[j].id].writes || []).includes(k)) j--;
+    const d = el('div'), v = s.before[k]; d.append(el('code', '', k), ' = ', typeof v === 'string' ? el('span', 's', rep(v)) : simple(v) ? scalar(v) : brief(v), el('br')); const l = el('button', 'link');
+    if (j >= 0) { l.textContent = 'Set by: ' + B[run.steps[j].id].title; l.title = `Go to step ${j + 1}`; l.onclick = () => { stop(); go(j + 1); }; d.append(l); }
+    else if (NAMES.includes(k)) { l.textContent = 'Your input, change it'; l.onclick = () => focusIn(k); d.append(l); }
+    g.append(d); });
+  if (listed.length > 12) g.append(el('div', 'muted', `and ${listed.length - 12} more, see “All variables” in This box`)); return ['This step used', g];
+}
+function showUsed(box) {
+  const i = N() - 1, act = run.steps[i], b = B[act.id]; let any = false;
+  const add = (t, u) => { if (!u) return; any = true; box.append(el('h3', '', t || u[0]), u[1]); };
+  let near = null; QA.walk(C.flow, (x, path) => { if (x.id === b.id) path.forEach(([p, k]) => { if (p.kind === 'if' || p.kind === 'switch') near = p; }); });
+  add('', usedBy(i));
+  if (b.kind === 'raise' && near) { let j = i; while (j >= 0 && run.steps[j].id !== near.id) j--; if (j >= 0) add(`Because “${near.title}” said ${valueText(near, run.steps[j])}, using`, usedBy(j)); }
+  if (any) box.append(el('p', 'hint', 'Found by watching which values each box reads on the test inputs. One that is read only in a rare case could be missing.'));
+}
+function fixLink() {                                  // leads to the value that cannot be read, wherever it is
+  const k = [...bad][0], own = !k.startsWith('in:'), l = el('button', 'link err', 'Fix ' + (own ? B[k].title : k.slice(3)) + ' to continue');
+  l.onclick = () => { if (own) { pick(k); const f = [...owns[k].querySelectorAll('.field')].find(x => !x.hidden); if (f) f.focus(); } else focusIn(k.slice(3)); }; return l;
+}
+function showResult(act, atEnd) {
+  const box = $('res'), v = el('div', 'verdict'); box.replaceChildren(v); $('resMore').hidden = !atEnd; judge(atEnd); showDelta(atEnd);
+  if (!run) { v.classList.add('err'); const p = el('p'); p.append(fixLink()); v.append(el('small', '', 'Waiting'), el('b', '', 'One value cannot be read'), p); return; }
+  if (!atEnd) { v.classList.add('wait'); const b = el('button', 'link', 'Go to the result'); b.onclick = () => { stop(); go(N()); }; v.append(el('small', '', `Step ${cur} of ${N()}`), el('b', '', 'Not finished yet'), b); return; }
+  const o = run.outcome, b = B[act.id], where = () => { const p = el('p', '', 'At: '), l = el('button', 'link', b.title); l.onclick = () => pick(b.id); p.append(l); return p; };
+  if (o.t === 'return') {
+    v.append(el('small', '', 'Returned'), el('b', '', b.implicit ? 'The function ended without a result' : b.title));
+    if (o.value === undefined) { if (!b.implicit) box.append(el('p', 'muted', 'This function gives nothing back.')); }
+    else if (!b.implicit) { if (raw) box.append(el('pre', '', pretty(o.value))); else { const x = el('div', simple(o.value) ? 'big' : ''); x.append(tree(o.value)); box.append(x); } }
+  } else if (o.t === 'raise') {
+    v.classList.add('err');
+    if (!o.error.qa && !isJS) v.append(el('small', '', 'Stopped'), el('b', '', 'The circuit cannot handle these values'), el('p', '', 'The real function may give a different result. ' + o.error.message), where());
+    else { v.append(el('small', '', 'Stopped with an error'), el('b', '', o.error.name)); if (o.error.message) v.append(el('p', '', o.error.message)); v.append(where());
+      if (act.source === 'yours') { const p = el('p', '', 'This call was set to fail. '), l = el('button', 'link', 'Use the dummy answer again'); l.onclick = () => { remember('answer'); evalOver[b.id](); edited(); compute(); }; p.append(l); v.append(p); } }
+  } else { v.classList.add('err'); const fixed = act.rounds.length && act.rounds.every(x => x.of !== null), q = act.rounds[0]; v.append(el('small', '', 'Stopped'), el('b', '', fixed ? 'Too many steps to show' : `Still running after ${N()} steps`), el('p', '', fixed ? `Stopped in round ${q.n} of ${q.of}. This is a limit of this page, not of your function. Use a shorter list.` : 'This may be an endless loop.')); }
+  if (o.t === 'raise' && act.source !== 'yours') showUsed(box);
+  const moved = NAMES.filter(n => !QA.same(inputs[n], run.inputsAfter[n]));
+  if (moved.length) { box.append(el('h3', '', o.t === 'return' && o.value === undefined ? 'What it changed' : 'It also changed your input')); box.append(tree(Object.fromEntries(moved.map(n => [n, run.inputsAfter[n]])))); }
+  const c = run.calls.length; if (c) box.append(el('p', 'hint', `Nothing real was touched: ${plural(c, 'call')} to other code got ${c === 1 ? 'a dummy or chosen answer' : 'dummy or chosen answers'}.`)); const l = el('button', 'link', 'Change an answer, or make it fail'); if (c) { l.onclick = toFakes; box.lastChild.append(' ', l); }
+  if (c) { const h = box.lastChild; h.style.margin = '0 0 12px'; v.after(h); }
+  box.lastChild.style.marginBottom = '12px';
+}
+const pretty = v => { try { return simple(v) ? rep(v) : JSON.stringify(QA.encode(v), null, 2); } catch (e) { return rep(v); } };
+function changes(st) {                                // old value -> new value
+  const g = el('div', 'tree'); for (const k of st.changed) { const a = st.before[k], b = st.after[k];
+    if (simple(b) && (a === undefined || simple(a))) { const d = el('div'); if (k in st.before) d.append(scalar(a), ' → '); d.append(scalar(b)); g.append(wbr(el('div', 'k'), k), d); }
+    else { const t = el('div', 'k wide'), n = el('div', 'nest'); t.append(wbr(el('span'), k)); n.append(tree(b)); g.append(t, n); } }
+  return g;
+}
+function roundTable(b, done) {                       // one row per round, one column per variable that changes in it
+  const last = done.map(s => s.id).lastIndexOf(b.id); if (last < 0) return null; const depth = done[last].rounds.length, rows = [];
+  for (let i = 0; i < done.length; i++) { const s = done[i], q = s.rounds[depth]; if (s.id === b.id && s.rounds.length === depth && s.round === 1) rows.length = 0; if (!q || q.id !== b.id) continue;
+    if (!rows[q.n - 1]) rows[q.n - 1] = { n: q.n, at: i + 1, set: new Set(), end: s }; const w = rows[q.n - 1]; s.changed.forEach(k => w.set.add(k)); w.end = s; if (s.error) w.err = s.error.name; }
+  if (!rows.length) return null; const cols = [...new Set(rows.flatMap(w => [...w.set]))].filter(k => rows.some(w => simple(w.end.after[k]))).slice(0, 5);
+  const box = el('div', 'tbl rounds'), t = el('table'), h = el('tr'); ['round', ...cols].forEach(x => h.append(el('th', '', x))); t.append(h);
+  rows.slice(0, 200).forEach(w => { const tr = el('tr', 'go'), f = el('td'), l = el('button', 'link', w.n + (w.err ? ' ✕' : '')); l.title = 'Go to this round'; tr.onclick = () => { stop(); go(w.at); }; f.append(l); tr.append(f); cols.forEach(k => { const d = el('td', w.set.has(k) ? 'chg' : ''); if (k in w.end.after) d.append(simple(w.end.after[k]) ? scalar(w.end.after[k]) : brief(w.end.after[k])); tr.append(d); }); t.append(tr); });
+  box.append(t); return box;
+}
+function showStep(act, latest, times, atEnd, done) {
+  const id = sel || (act ? act.id : '__in'), top = $('stTop'), io = $('stIo'), own = owns[id]; top.replaceChildren(); io.replaceChildren(); $('vars').replaceChildren(tree(act ? act.after : inputs, act ? act.changed : null));
+  if (sel && act && sel !== act.id && !atEnd) { const l = el('button', 'link', `Back to step ${cur}`); l.style.marginBottom = '8px'; l.onclick = () => { sel = null; draw(); follow(); }; top.append(l); }
+  if (own ? $('stOwn').firstChild !== own : $('stOwn').firstChild) $('stOwn').replaceChildren(...(own ? [own] : []));   // keeps the cursor while typing
+  const part = (t, node) => { if (node) io.append(el('h3', '', t), node); }, kind = (cl, icon, t) => { const k = el('div', 'kind ' + cl); k.append(el('span', 'ic', icon), el('span', '', t)); top.append(k); };
+  if (id === '__in') { kind('in', '⇥', 'Start'); top.append(el('h2', '', 'The values that go in')); if (run && NAMES.length) part('Inputs', tree(inputs)); return; }
+  const b = B[id], st = latest[id], F = b.framework; kind(b.kind + (F ? ' fw' : ''), ICON[b.kind], kindOf(b)); top.append(el('h2', '', b.title));
+  if (b.info) top.append(el('p', '', b.info));
+  if (F) { const x = el('div', 'fwbox'); const d = el('details'); d.append(el('summary', '', 'Where this was read'), el('div', '', F.from)); x.append(el('div', '', F.does), el('div', '', `This is an AI's reading of ${F.name}, not proof.`), d); io.append(x); }
+  const at = run ? run.steps.findIndex(s => s.id === id) : -1;
+  if (!st) { io.append(el('p', 'muted', at < 0 ? 'Not used with these values.' : 'Has not run yet.')); io.lastChild.style.marginTop = '12px'; }
+  else {
+    const reads = readsOf(b, st), few = o => Object.keys(o).length ? tree(o) : null;
+    if (times[id] > 1) { io.append(el('p', 'muted', `Ran ${times[id]} times so far. This is the latest one.`)); io.lastChild.style.marginTop = '12px'; }
+    part('Went in', st.args ? (st.args.length === 1 ? tree(st.args[0]) : st.args.length ? tree(Object.fromEntries(st.args.map((x, i) => ['argument ' + (i + 1), x]))) : null) : few(Object.fromEntries(reads.map(k => [k, st.before[k]]))));
+    if (st.error) { const e = el('div', 'verdict err'); e.append(el('small', '', 'Stopped with an error'), el('b', '', st.error.name)); if (st.error.message) e.append(el('p', '', st.error.message)); part('Came out', e); }
+    else if (b.kind === 'return') part('Came out', b.implicit ? null : tree(st.out)); else if (st.args) part('Came out', (st.ret === null || st.ret === undefined) && !(b.writes || [])[0] ? el('span', 'z', 'nothing') : tree(st.ret)); else if (st.branch) part(b.kind === 'loop' ? 'Now' : 'Path taken', el('b', '', valueText(b, st)));
+    else part('Changed', st.changed.length ? changes(st) : el('span', 'z', 'nothing'));
+  }
+  if (b.kind === 'loop' && st) { const t = roundTable(b, done); if (t) part('Every round so far', t); }
+  if (at >= 0 && !(act && act.id === id)) { const g = el('button', 'btn', 'Go to this moment'); g.style.marginTop = '12px'; g.onclick = () => { stop(); let k = cur - 1; while (k >= 0 && run.steps[k].id !== id) k--; go((k < 0 ? at : k) + 1); setTab('step'); }; top.append(g); }
+  const r = b[view.key]; if (r && $('codebox').hidden) part((X ? (view === VIEW.js ? 'JavaScript, ' : LANGNAME + ', ') : 'Code, ') + (r[0] === r[1] ? 'line ' + r[0] : 'lines ' + r.join('–')), el('pre', '', code(b)));
+}
+function makeStory() {
+  $('list').replaceChildren(...(run ? run.steps : []).map((s, i) => {
+    const li = el('li'), t = el('button', s.error ? 'bad' : ''), x = el('span', '', B[s.id].title); x.append(el('em', '', valueText(B[s.id], s) + (s.error && s.error.message ? ': ' + s.error.message : '')));
+    t.style.paddingLeft = 7 + 14 * Math.min(4, s.rounds.length) + 'px'; t.append(el('i', '', i + 1), x); x.lastChild.className = 'd'; t.onclick = () => { stop(); go(i + 1); }; li.append(t); return li; }));
+}
+function showStory() {
+  [...$('list').children].forEach((li, i) => { li.firstChild.classList.toggle('now', i === cur - 1); li.firstChild.classList.toggle('later', i >= cur); });
+  const n = $('list').children[cur - 1]; if (tab === 'story' && n) n.scrollIntoView({ block: 'nearest' });
+}
+function boxesAt(n) { return Object.values(B).filter(b => { const r = b[view.key]; return r && n >= r[0] && n <= r[1]; }); }
+function span(k) {                                    // the lines of a whole loop, try or branch
+  let a = Infinity, z = 0; const add = b => { const r = b && b[view.key]; if (r) { a = Math.min(a, r[0]); z = Math.max(z, r[1]); } }; const [id, part] = k.split('#'); add(B[id]); QA.walk(part ? partOf(k) : QA.parts(B[id]).flatMap(p => p[1]), add); return z ? [a, z] : null;
+}
+// the line label of the running box takes the first corner where it covers no other text
+const spot = m => {                                  // where it will be: boxes may still be sliding to their new place
+  if (m.classList.contains('mod')) { const x = parseFloat(m.style.left), y = parseFloat(m.style.top); return { left: x, top: y, right: x + m.offsetWidth, bottom: y + m.offsetHeight }; }
+  const o = board.getBoundingClientRect(), r = m.getBoundingClientRect(); return { left: (r.left - o.left) / zoom, top: (r.top - o.top) / zoom, right: (r.right - o.left) / zoom, bottom: (r.bottom - o.top) / zoom };
+};
+function placeTag(e) {
+  if (!e || !e.ln || e.m.style.display === 'none') return; const others = [...board.querySelectorAll('.lab,.tab,.chip,.exit,.mod')].filter(x => x !== e.m && x.style.display !== 'none').map(spot);
+  const hits = () => { const m = spot(e.m), x = m.left + e.ln.offsetLeft, y = m.top + e.ln.offsetTop, r = { left: x, top: y, right: x + e.ln.offsetWidth, bottom: y + e.ln.offsetHeight }; return others.filter(o => r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top).length; }; let best = null;
+  for (const c of ['', 'bot', 'lft', 'bot lft']) { e.ln.className = 'ln ' + c; const n = hits(); if (!best || n < best[0]) best = [n, c]; if (!n) break; } e.ln.className = ('ln ' + best[1]).trim();
+}
+// ---- the first step: the function's code turns into the circuit. Only plain browser features, no library.
+let intro = false;
+function enterIntro() { if (!view.lines.length) return; intro = true; document.body.classList.add('intro'); $('intro').append($('codebox')); $('codebox').hidden = false; $('view').inert = true; }
+function leaveIntro() {                               // gives back where every visible line of code was
+  const o = $('stage').getBoundingClientRect(), v = $('srcbox').getBoundingClientRect(), out = new Map(), f = getComputedStyle($('srcbox'));
+  [...$('src').children].filter(d => d.id !== 'cur').forEach((d, i) => { const s = d.querySelector('s'), r = s.getBoundingClientRect(); if (r.bottom > v.top + 4 && r.top < v.bottom - 4) out.set(view.start + i, { s, x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }); });
+  out.font = `${f.fontSize}/${f.lineHeight} ${f.fontFamily}`; intro = false; document.body.classList.remove('intro'); $('right').prepend($('codebox')); $('codebox').hidden = !keep('codebox'); $('view').inert = false; return out;
+}
+function endMorph() { if (endMorph.on) endMorph.on(); }
+function morph(lines) {
+  if (calm) return; const stage = $('stage'), o = el('div', 'morph'), bg = el('div', 'bg'), S = stage.getBoundingClientRect(), used = new Set(), fl = []; o.setAttribute('aria-hidden', true); o.append(bg);
+  const text = (n, dx, dy) => { const l = lines.get(n), s = l.s.cloneNode(true); s.style.cssText = `left:${l.x - dx - pad}px;top:${l.y - dy}px;width:${l.w + pad}px;font:${lines.font}`; return s; }, p = document.createElement('canvas').getContext('2d'); p.font = lines.font; const pad = p.measureText('00').width;
+  const at = m => { const r = m.getBoundingClientRect(); return [r.left - S.left, r.top - S.top, r.width, r.height]; };
+  // each box takes its own lines; a closed box or branch takes the lines of everything inside it that no other box took
+  const list = Object.keys(B).filter(id => els[id].m.style.display !== 'none').map(id => { const own = B[id][view.key], all = shut.has(id) && span(id); return { m: els[id].m, r: all || own }; }).concat([...board.querySelectorAll('.chip')].map(m => ({ m, r: span(m.dataset.k) }))).map(q => ({ ...q, to: at(q.m) })).filter(q => q.r && q.to[1] < S.height && q.to[1] + q.to[3] > 0 && q.to[0] < S.width && q.to[0] + q.to[2] > 0).sort((a, b) => a.r[1] - a.r[0] - b.r[1] + b.r[0]);
+  for (const q of list) {
+    const runs = [[]], own = []; for (let n = q.r[0]; n <= q.r[1]; n++) { if (!lines.has(n)) continue; own.push(n); if (used.has(n)) { if (runs.at(-1).length) runs.push([]); } else runs.at(-1).push(n); }
+    let mine = runs.sort((a, b) => b.length - a.length)[0]; if (!mine.length) mine = own; if (!mine.length) continue; mine.forEach(n => used.add(n)); q.n = mine; fl.push(q);
+  }
+  lines.forEach((l, n) => { const s = text(n, 0, 0); s.dataset.n = n; o.append(s); }); const rest = [...o.querySelectorAll('s')]; fl.sort((a, b) => a.n[0] - b.n[0]);
+  for (const q of fl) {
+    const L = q.n.map(n => lines.get(n)), x = Math.min(...L.map(l => l.x)) - pad - 10, y = L[0].y - 3, z = L.at(-1); let right = 0;
+    p.font = lines.font; q.n.forEach(n => { const l = lines.get(n); right = Math.max(right, l.x + Math.min(l.w, p.measureText(l.s.textContent).width + 4)); });
+    q.from = [x, y, right - x + 12, z.y + z.h - y + 3]; q.e = el('div', 'flyer'); q.a = el('div'); q.b = el('div'); q.n.forEach(n => q.a.append(text(n, x + 2, y + 2))); const c = q.m.cloneNode(true); c.removeAttribute('id'); c.classList.remove('now', 'fail', 'sel', 'ran'); q.b.append(c); q.e.append(q.a, q.b); o.append(q.e);
+  }
+  stage.append(o); const view0 = $('view'), T0 = performance.now(), gap = Math.min(90, 420 / Math.max(1, fl.length)), last = 320 + gap * Math.max(0, fl.length - 1) + 650, cl = x => Math.max(0, Math.min(1, x)), ease = (t, a, d) => { const x = cl((t - a) / d); return x * x * (3 - 2 * x); }; view0.style.opacity = 0;
+  const side = $('codebox').animate([{ opacity: 0 }, { opacity: 0, offset: .65 }, { opacity: 1 }], last + 250); let raf = 0;
+  const end = () => { cancelAnimationFrame(raf); clearTimeout(guard); o.remove(); side.cancel(); view0.style.opacity = ''; endMorph.on = null; }, guard = setTimeout(end, last + 1500); endMorph.on = end;
+  const frame = t => {
+    t -= T0; const seen = ease(t, last - 200, 300); view0.style.opacity = seen; bg.style.opacity = 1 - ease(t, 250, 350); rest.forEach(s => { s.style.opacity = 1 - ease(t, 250, 250); });
+    fl.forEach((q, i) => {
+      const go = ease(t, 320 + i * gap, 650), to = at(q.m), r = q.from.map((v, j) => v + (to[j] - v) * go), s = q.e.style; s.left = r[0] + 'px'; s.top = r[1] + 'px'; s.width = r[2] + 'px'; s.height = r[3] + 'px'; s.opacity = ease(t, i * 25, 180) * (1 - ease(t, last, 200));
+      q.a.style.opacity = 1 - ease(go, .3, .35); q.b.style.opacity = ease(go, .45, .4); const m = q.m; q.b.style.transform = `scale(${r[2] / m.offsetWidth},${r[3] / m.offsetHeight})`;
+    });
+    if (t > last + 220) return end(); raf = requestAnimationFrame(frame);
+  }; frame(T0);
+}
+let codeTop = 0, codeAt = 0;
+function showCodeAt(act, done, atEnd) {               // the source as a debugger shows it: what ran, and the running lines in the frame of the active box
+  const rows = [...$('src').children].filter(d => d.id !== 'cur'), last = {}, hit = new Set(), oops = new Set(), notes = {}; done.forEach(s => { last[s.id] = s; });
+  for (const id in last) { const b = B[id], r = b[view.key], s = last[id]; if (!r) continue; for (let i = r[0]; i <= r[1]; i++) { hit.add(i); if (s.error && s !== act) oops.add(i); } if (b.kind !== 'break' && b.kind !== 'continue') (notes[r[0]] = notes[r[0]] || []).push(valueText(b, s)); }
+  const look = sel && B[sel] && !(act && sel === act.id) && B[sel][view.key], ln = act && B[act.id][view.key], starts = new Set(Object.values(B).filter(b => b[view.key]).map(b => b[view.key][0])), stops = new Set([...breaks].map(id => B[id][view.key]).filter(Boolean).map(r => r[0]));
+  rows.forEach((d, i) => { const n = i + view.start; d.className = [hit.has(n) ? 'hit' : done.length ? 'skip' : '', oops.has(n) ? 'oops' : '', ln && n >= ln[0] && n <= ln[1] ? 'on' : '', look && n >= look[0] && n <= look[1] ? 'pick' : '', starts.has(n) ? '' : 'none', stops.has(n) ? 'bp' : ''].filter(Boolean).join(' '); d.title = notes[n] ? notes[n].join(' · ') : ''; d.querySelectorAll('u').forEach(x => x.remove()); });
+  const row = n => rows[n - view.start], file = (D.file || '').split(/[\\/]/).pop(), name = r => (r[0] === r[1] ? 'line ' + r[0] : 'lines ' + r.join('–')), aim = look || ln;
+  $('where').textContent = aim ? (file ? file + ' · ' : '') + name(aim) : file; if ($('codebox').hidden) return;
+  const cur0 = $('cur') || $('src').appendChild(Object.assign(el('div'), { id: 'cur' })); cur0.hidden = !(ln && row(ln[0]));
+  // a value is written beside the code only where there is room, so the code never moves
+  const beside = (n, t, c) => { const d = row(n); if (!d || !t) return; const u = el('u', c, t.length > 40 ? t.slice(0, 39) + '…' : t); d.append(u); const q = document.createRange(); q.selectNodeContents(d.querySelector('s')); const e = [...q.getClientRects()].pop(); if (e && u.getBoundingClientRect().left < e.right + 14) u.remove(); };
+  if (!cur0.hidden) {
+    const a = row(ln[0]), z = row(ln[1]) || a; cur0.className = act.error ? 'err' : atEnd && run.outcome.t === 'return' ? 'end' : ''; cur0.style.top = a.offsetTop - 1 + 'px'; cur0.style.height = z.offsetTop + z.offsetHeight - a.offsetTop + 2 + 'px';
+    beside(row(ln[1]) ? ln[1] : ln[0], (act.out === undefined && B[act.id].kind === 'return') || (!act.error && act.args && (act.ret === null || act.ret === undefined)) ? '' : valueText(B[act.id], act), act.error ? 'bad' : '');
+    act.rounds.forEach(r => { const q = B[r.id][view.key]; if (q && !(ln[0] <= q[1] && ln[1] >= q[1])) beside(q[1], `round ${r.n}${r.of !== null ? ' of ' + r.of : ''}`, 'round'); });
+  }
+  // scrolling: stand still while the running lines and their neighbours are visible; show a loop whole if it fits
+  const box = $('srcbox'), H = box.clientHeight, quick = performance.now() - codeAt < 500, now = quick ? codeTop : box.scrollTop; let to = now;
+  if (!aim) to = 0;
+  else {
+    const y = r => { const a = row(Math.max(r[0], view.start)), z = row(Math.min(r[1], view.start + rows.length - 1)); return a && z ? [a.offsetTop, z.offsetTop + z.offsetHeight] : null; }, k = PATH[look ? sel : act.id].filter(x => B[x] && B[x].kind === 'loop').pop() || (B[look ? sel : act.id].kind === 'loop' ? (look ? sel : act.id) : null), whole = k && span(k) && y(span(k)), me = y(aim), pad = 40;
+    if (me) { const seen = (r, p) => r[0] - p >= to - 1 && r[1] + p <= to + H + 1, max = box.scrollHeight - H, near = [Math.max(0, me[0] - pad), Math.min(box.scrollHeight, me[1] + pad)];
+      if (whole && whole[1] - whole[0] <= H - 8) { if (!seen(whole, 0)) to = whole[0] - 4; }
+      else if (!seen(near, 0)) to = me[1] - me[0] > H - 2 * 20 ? me[0] - 20 : Math.min(me[0] - 20, Math.max(me[0] - H / 3, me[1] + 20 - H));
+      to = Math.max(0, Math.min(max, to)); }
+  }
+  if (Math.abs(to - box.scrollTop) > 1 && !(quick && to === codeTop)) { codeTop = to; codeAt = performance.now(); box.scrollTo({ top: to, behavior: calm || timer || !cur || Math.abs(to - box.scrollTop) > H ? 'auto' : 'smooth' }); }
+}
+const moduleAt = n => { let best = null; for (const id in B) { const r = B[id][view.key]; if (r && n >= r[0] && n <= r[1] && !['group', 'try'].includes(B[id].kind) && (!best || r[1] - r[0] < best[1])) best = [id, r[1] - r[0]]; } return best && best[0]; };
+function judge(atEnd) {
+  const t = $('expect').value.trim(), v = $('verdict'); v.textContent = ''; v.className = ''; if (!t || !run) return;
+  const o = run.outcome; let ok = false;
+  if (!atEnd) { v.textContent = 'checked at the end'; return; }
+  if (o.t === 'raise') ok = t === o.error.name || t === o.error.name + ': ' + o.error.message;
+  else if (o.t === 'return') { try { ok = QA.same(QA.parse(t), o.value); } catch (e) { ok = typeof o.value === 'string' && t === o.value; } }
+  v.textContent = ok ? '✓ matches' : '✕ different'; v.className = ok ? 'ok' : 'err';
+}
+function follow(id) {
+  id = id || (cur ? run.steps[cur - 1].id : '__in'); if (id === '__in') return $('view').scrollTo({ left: 0, top: 0, behavior: calm ? 'auto' : 'smooth' }); const p = pos[id], v = $('view'); if (!p) return;
+  const m = els[id].m, x = p[0] * zoom, y = p[1] * zoom, w = m.offsetWidth * zoom, h = m.offsetHeight * zoom; let l = v.scrollLeft, t = v.scrollTop;
+  if (x < l + 20 || x + w > l + v.clientWidth - 20) l = x + w / 2 - v.clientWidth / 2;
+  if (y < t + 20 || y + h > t + v.clientHeight - 20) t = y + h / 2 - v.clientHeight / 2;
+  v.scrollTo({ left: l, top: t, behavior: calm ? 'auto' : 'smooth' }); if (innerWidth <= 820) { const s = $('stage').getBoundingClientRect(); if (s.bottom < 160 || s.top > innerHeight - 260) $('stage').scrollIntoView(); }
+}
+function setTab(t, quiet) { tab = t; if (t !== 'story') $('storyTab').hidden = true; document.querySelectorAll('.tabs button').forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $(b.dataset.tab).hidden = !on; }); $('pane').scrollTop = 0; if (!quiet) draw(); }
+
+/* ---------- page ---------- */
+legend(); $('name').textContent = '/see-it-run ' + D.function; $('name').title = D.function + '(' + NAMES.join(', ') + ')' + (D.file ? '\n' + D.file : '');
+$('about').textContent = D.summary;
+{ const c = $('check'), k = D.check, n = k.examples + k.random; c.textContent = k.ok ? `Matches real code on ${n} inputs` : 'Not checked against real code'; c.classList.toggle('no', !k.ok && !k.translated); c.classList.toggle('mid', !!k.translated);
+  if (k.translated) c.textContent = `JavaScript translation · ${LANGNAME} code not run` + (k.tests ? ` · agrees with ${plural(k.tests, 'project test')}` : '');
+  $('trust').textContent = k.ok ? `When this page was built, the real function and this circuit gave the same result on ${k.examples} examples and ${k.random} random inputs. A match means the page behaves like the code. It does not mean the code is correct.` : k.translated ? `This page runs a JavaScript translation. The original ${LANGNAME} code was not run by the build, so the translation may contain mistakes. The circuit matched the translation on ${n} inputs. ${k.why || ''}` : k.why || '';
+  $('diff').append(el('p', '', 'It tests one run of the function. It does not test what happens when several run together.'));
+  if (X) { $('diff').append(el('h3', '', `Where it can differ from ${LANGNAME}`)); const u = el('ul'); (X.differences.length ? X.differences : ['No known differences.']).forEach(t => u.append(el('li', '', t))); $('diff').append(u); }
+  c.onclick = () => { $('dlg').showModal(); $('trust').previousElementSibling.scrollIntoView({ block: 'start' }); }; }
+const sets = $('sets');
+D.examples.forEach((e, i) => { const o = el('option', '', e.label + (e.edge ? ' (edge case)' : '')); o.value = i; if (e.note) o.title = e.note; sets.append(o); });
+for (const [v, t] of [['random', 'Random values'], ['own', 'Your values']]) { const o = el('option', '', t); o.value = v; o.hidden = true; sets.append(o); }
+sets.onchange = () => { const e = D.examples[sets.value]; if (e) { remember('example ' + sets.value); curSet = sets.value; load(QA.typed(e.values, D.params), e.overrides); follow(); } };
+$('undo').onclick = undo; $('dice').onclick = () => { remember('random' + Date.now()); curSet = sets.value = 'random'; load(C.dummy(QA.generator(Math.random() * 2 ** 32))); follow(); };
+function showCode(k) {
+  view = VIEW[k]; const cut = Math.min(...view.lines.filter(x => x.trim()).map(x => /^\s*/.exec(x)[0].length)); $('src').style.setProperty('--gut', 30 + 7 * String(view.start + view.lines.length).length + 'px'); $('src').replaceChildren(...view.lines.map((t, i) => { const d = el('div'), g = el('i', '', view.start + i), x = t.slice(cut).replace(/\t/g, '    '), body = x.trimStart(); d.style.setProperty('--in', (x.length - body.length) / 2 + 'ch'); const s = el('s'); body.split(/(\??->|=>|::|&&|\|\||[!=]==?)/).forEach((q, j) => j % 2 ? s.append(...(q.endsWith('->') ? [el('wbr')] : []), el('b', 'op', q)) : s.append(q)); d.append(g, s); d.onmouseenter = () => linkBox(boxesAt(view.start + i)); d.onmouseleave = () => linkBox([]); d.onclick = e => { const id = moduleAt(view.start + i); if (!id) return; if (e.target === g) return toggleBreak(id); reveal(id); pick(id); follow(id); }; g.title = 'Breakpoint: pause after this line'; return d; }));
+  $('vown').setAttribute('aria-pressed', k === 'own'); $('vjs').setAttribute('aria-pressed', k === 'js'); if (run !== undefined) draw();
+}
+// pointing at a line shows its box (or the closed part that holds it), and pointing at a box shows its lines
+function linkBox(list) { board.querySelectorAll('.link').forEach(x => x.classList.remove('link')); for (const b of list) { const k = PATH[b.id].find(x => shut.has(x)), e = !k ? els[b.id] && els[b.id].m : B[k] ? els[k].m : [...board.querySelectorAll('.chip')].find(x => x.dataset.k === k); if (e && e.style.display !== 'none') e.classList.add('link'); } }
+function linkLines(b) { [...$('src').children].forEach((d, i) => { const n = i + view.start, r = b && b[view.key]; if (d.id !== 'cur') d.classList.toggle('link', !!r && n >= r[0] && n <= r[1]); }); }
+$('vown').textContent = LANGNAME; $('langs').hidden = !X; $('vown').onclick = () => showCode('own'); $('vjs').onclick = () => showCode('js'); showCode('own');
+let ended = 0;
+const step = () => { stop(); if (run && cur < N()) { go(cur + 1, true); if (cur === N()) ended = Date.now(); } };
+$('next').onclick = () => { if (timer) { stop(); return draw(); } if (cur < N()) return step(); if (Date.now() - ended > 600) go(0); };   // one press too many does not throw the result away
+$('prev').onclick = () => { stop(); go(cur - 1); };
+$('last').onclick = () => { stop(); go(N()); }; $('stopNext').onclick = nextStop;
+const words = () => { $('storyTab').hidden = false; setTab('story'); const f = $('list').querySelector('.now') || $('list').querySelector('button'); if (f) f.focus(); }; $('skip').onclick = $('words').onclick = words;
+// what an expert opens stays open, also in the next page
+const keep = (k, v) => { try { if (v === undefined) return { 1: true, 0: false }[localStorage.getItem('qa-' + k)] ?? k === 'codebox'; localStorage.setItem('qa-' + k, v ? '1' : '0'); } catch (e) { return k === 'codebox'; } };
+function toggle(btn, box, on) { $(box).hidden = !on; $(btn).setAttribute('aria-pressed', on); keep(box, on); draw(); if (autoFit) steady(); }
+for (const [b, x] of [['tc', 'codebox'], ['more', 'tray']]) $(b).onclick = () => { if (b === 'tc' && intro) return; toggle(b, x, $(x).hidden); };
+document.querySelectorAll('.ctl,#tray').forEach(x => x.addEventListener('click', e => { if (e.detail) document.activeElement.blur(); }));   // so that Space keeps meaning play or pause
+function toFakes() { setTab('values'); $('fakes').open = true; $('fakes').scrollIntoView({ block: 'start' }); $('fakeList').firstChild.focus({ preventScroll: true }); }
+$('seek').oninput = e => { stop(); go(+e.target.value); };
+document.querySelectorAll('.tabs button').forEach((b, i, all) => { b.onclick = () => setTab(b.dataset.tab); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); const n = all[(i + d + all.length) % all.length]; n.click(); n.focus(); } }; });
+async function copy(text, b) {
+  const was = b.dataset.t || (b.dataset.t = b.textContent); let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch (e) { const t = el('textarea'); t.value = text; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
+  b.textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => { b.textContent = was; }, 1400);
+}
+$('raw').onclick = () => { raw = !raw; $('raw').setAttribute('aria-pressed', raw); draw(); };
+$('copy').onclick = e => { const o = run.outcome; copy(o.t === 'return' ? pretty(o.value) : o.t === 'raise' ? o.error.name + ': ' + o.error.message : 'endless loop', e.currentTarget); };
+const testCase = () => JSON.stringify({ label: sets.selectedOptions[0].textContent.replace(' (edge case)', ''), values: QA.encode(inputs), ...(Object.keys(over).length ? { overrides: QA.encode(over) } : {}) }, null, 2);
+$('copyCase').onclick = e => copy(testCase(), e.currentTarget);
+$('pasteCase').onclick = e => {
+  const t = prompt('Paste a test case copied from this page:'); if (!t) return; const b = e.currentTarget, say = x => { b.textContent = x; setTimeout(() => { b.textContent = 'Paste test case'; }, 2200); };
+  try { const c = QA.decode(JSON.parse(t)); if (!c.values || NAMES.some(n => !(n in c.values)) || QA.checkOverrides(C, c.overrides).length) return say('Not a case of this function'); remember('paste' + Date.now()); curSet = 'own:paste'; load(QA.typed(c.values, D.params), c.overrides); showSet(); $('sets').selectedOptions[0].textContent = c.label || 'Pasted case'; follow(); } catch (x) { say('Not a test case'); }
+};
+$('fold').onclick = () => { const open = shut.size > 0; manual.clear(); if (open) foldable.forEach(k => manual.set(k, true)); peek.clear(); syncFold(); draw(); steady(); follow(sel); };
+if (!foldable.length) $('fold').hidden = true;
+const setZoom = (z, cx, cy) => { autoFit = false; const v = $('view'), o = zoom; cx = cx ?? v.clientWidth / 2; cy = cy ?? v.clientHeight / 2; zoom = Math.max(.25, Math.min(2, z)); const x = (v.scrollLeft + cx) / o, y = (v.scrollTop + cy) / o; scale(); v.scrollLeft = x * zoom - cx; v.scrollTop = y * zoom - cy; };
+$('zi').onclick = () => setZoom(zoom * 1.2); $('zo').onclick = () => setZoom(zoom / 1.2); $('zf').onclick = () => fit();
+$('help').onclick = () => { $('dlg').showModal(); $('dlg').scrollTop = 0; }; $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('view').addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = $('view').getBoundingClientRect(); setZoom(zoom * Math.exp(-e.deltaY / 400), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+$('view').addEventListener('pointerdown', e => { if (e.button || e.pointerType !== 'mouse' || e.target.closest('.mod,button')) return; const v = $('view'), s = [e.clientX, e.clientY, v.scrollLeft, v.scrollTop], r = v.getBoundingClientRect(); if (e.clientX > r.left + v.clientWidth || e.clientY > r.top + v.clientHeight) return;
+  v.classList.add('drag'); const mv = x => { v.scrollLeft = s[2] - x.clientX + s[0]; v.scrollTop = s[3] - x.clientY + s[1]; }, up = () => { v.classList.remove('drag'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+$('theme').onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; };
+{ // drag the edge between circuit and details
+  const g = $('grip'), set = w => { document.documentElement.style.setProperty('--rw', Math.max(290, Math.min(innerWidth * .6, w)) + 'px'); };
+  g.onpointerdown = e => { g.setPointerCapture(e.pointerId); g.onpointermove = m => set(innerWidth - m.clientX); g.onpointerup = () => { g.onpointermove = null; autoFit ? fit() : draw(); }; };
+  g.onkeydown = e => { const d = { ArrowLeft: 30, ArrowRight: -30 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); set($('right').offsetWidth + d); autoFit ? fit() : draw(); } };
+}
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !$('dlg').open && !e.target.closest('input,textarea')) { e.preventDefault(); return undo(); }
+  const seek = e.target.id === 'seek' && !/^(Arrow|Home|End|Page)/.test(e.key); if (e.key.length === 1 && e.key !== ' ' && !$('letters').checked) return;
+  if ($('dlg').open || (!seek && e.target.closest('input,textarea,select')) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === ' ' && e.target.closest('button')) return;
+  const f = { ArrowLeft: 'prev', ' ': 'next', End: 'last', F8: 'stopNext', r: 'dice', f: 'zf', p: 'play', c: 'tc', m: 'more', e: 'fold', '?': 'help' }[e.key]; if (e.key === 'Home') { e.preventDefault(); stop(); return go(0); } if (e.key === 'ArrowRight' || e.key === 'F10') { e.preventDefault(); return step(); } if (e.key === 'b' && (sel || cur) && sel !== '__in') return toggleBreak(sel || run.steps[cur - 1].id); if (f) { e.preventDefault(); if (!$(f).disabled && !$(f).hidden) $(f).click(); } });
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => autoFit ? fit() : draw(), 120); });
+makeIn(); Object.values(B).forEach(makeMod);
+$('play').onclick = play; $('expect').oninput = () => judge(run && cur === N());
+for (const [b, x] of [['tc', 'codebox'], ['more', 'tray']]) { const on = keep(x); $(x).hidden = !on; $(b).setAttribute('aria-pressed', on); }
+enterIntro(); load(QA.typed(D.examples[0].values, D.params), D.examples[0].overrides); fit();
+</script>
+</body>
+</html>

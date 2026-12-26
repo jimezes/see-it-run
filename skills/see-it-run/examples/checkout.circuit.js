@@ -1,0 +1,42 @@
+const circuit = {
+  dummy: G => ({
+    user: G.name(),
+    items: G.list(1, 4, () => ({ price: G.float(1, 40), qty: G.int(0, 12) })),
+    code: G.pick([null, 'SAVE10', 'WELCOME']),
+  }),
+  flow: [
+    { id: 'empty', kind: 'if', title: 'Basket empty?', lines: [18, 18], reads: ['items'],
+      test: (s, T) => !T.truthy(s.items),
+      yes: [{ id: 'noItems', kind: 'raise', title: 'Reject empty basket', lines: [19, 19], error: (s, T) => T.error('ValueError', 'empty basket') }] },
+    { id: 'zero', kind: 'step', title: 'Start subtotal at 0', lines: [21, 21], writes: ['subtotal'], run: s => { s.subtotal = 0; } },
+    { id: 'each', kind: 'loop', title: 'For each item', lines: [22, 22], reads: ['items'], writes: ['item'], each: s => s.items, as: 'item',
+      body: [
+        { id: 'skip', kind: 'if', title: 'Quantity 0 or less?', lines: [23, 23], reads: ['item'], test: s => s.item.qty <= 0,
+          yes: [{ id: 'next', kind: 'continue', title: 'Skip this item', lines: [24, 24] }] },
+        { id: 'line', kind: 'step', title: 'Price × quantity', lines: [25, 25], reads: ['item'], writes: ['line'], run: s => { s.line = s.item.price * s.item.qty; } },
+        { id: 'bulk', kind: 'if', title: '10 pieces or more?', lines: [26, 26], reads: ['item'], test: s => s.item.qty >= 10,
+          yes: [{ id: 'bulkOff', kind: 'step', title: 'Take 10% off', lines: [27, 27], reads: ['line'], writes: ['line'], run: s => { s.line *= 0.9; } }] },
+        { id: 'add', kind: 'step', title: 'Add to subtotal', lines: [28, 28], reads: ['subtotal', 'line'], writes: ['subtotal'], run: s => { s.subtotal += s.line; } },
+      ] },
+    { id: 'noDiscount', kind: 'step', title: 'Start discount at 0', lines: [30, 30], writes: ['discount'], run: s => { s.discount = 0; } },
+    { id: 'hasCode', kind: 'if', title: 'Coupon code given?', lines: [31, 31], reads: ['code'], test: (s, T) => T.truthy(s.code),
+      yes: [
+        { id: 'tryCoupon', kind: 'try', title: 'Apply the coupon', lines: [32, 37], catches: e => e.name === 'CouponError',
+          body: [
+            { id: 'lookup', kind: 'call', title: 'Look up the coupon', lines: [33, 33], target: 'lookup_coupon', reads: ['code'], writes: ['coupon'],
+              args: s => [s.code], dummy: () => ({ percent: 10, min_total: 20 }) },
+            { id: 'enough', kind: 'if', title: 'Subtotal reaches minimum?', lines: [34, 34], reads: ['subtotal', 'coupon'], test: s => s.subtotal >= s.coupon.min_total,
+              yes: [{ id: 'percentOff', kind: 'step', title: 'Work out the discount', lines: [35, 35], reads: ['subtotal', 'coupon'], writes: ['discount'],
+                run: s => { s.discount = s.subtotal * s.coupon.percent / 100; } }] },
+          ],
+          handler: [{ id: 'badCoupon', kind: 'step', title: 'Ignore the coupon', lines: [36, 37], writes: ['discount'], run: s => { s.discount = 0; } }] },
+      ] },
+    { id: 'shipping', kind: 'step', title: 'Choose shipping cost', lines: [39, 39], reads: ['subtotal', 'discount'], writes: ['shipping'],
+      run: s => { s.shipping = s.subtotal - s.discount >= 50 ? 0 : 4.99; } },
+    { id: 'total', kind: 'step', title: 'Total, rounded to cents', lines: [40, 40], reads: ['subtotal', 'discount', 'shipping'], writes: ['total'],
+      run: (s, T) => { s.total = T.round(s.subtotal - s.discount + s.shipping, 2); } },
+    { id: 'save', kind: 'call', title: 'Save the order', lines: [41, 41], target: 'save_order', reads: ['user', 'total'], writes: ['order_id'],
+      args: s => [s.user, s.total], dummy: () => 1042 },
+    { id: 'done', kind: 'return', title: 'Return the order', lines: [42, 42], reads: ['order_id', 'total'], value: s => ({ order_id: s.order_id, total: s.total }) },
+  ],
+};

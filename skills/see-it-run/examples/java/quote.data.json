@@ -1,0 +1,21 @@
+{
+  "project": "sample-shop", "function": "ShippingCost.quote", "language": "java", "file": "ShippingCost.java", "startLine": 11, "endLine": 35,
+  "summary": "Works out the shipping price in cents from weight, zone and number of parcels.",
+  "translation": {"file": "quote.translation.js", "differences": ["The text of a NullPointerException is left out, because it depends on the Java version."]},
+  "params": [
+    {"name": "grams", "type": "int", "note": "total weight"},
+    {"name": "zone", "type": "str?", "note": "LOCAL, NATIONAL, REMOTE or a country"},
+    {"name": "parcels", "type": "int", "note": "number of parcels"}
+  ],
+  "examples": [
+    {"label": "Local, one parcel", "values": {"grams": 800, "zone": "LOCAL", "parcels": 1}},
+    {"label": "National, two parcels", "values": {"grams": 3500, "zone": "NATIONAL", "parcels": 2}},
+    {"label": "Remote pays two fees", "edge": true, "note": "case REMOTE falls through to NATIONAL", "values": {"grams": 1000, "zone": "REMOTE", "parcels": 1}},
+    {"label": "Other country", "values": {"grams": 2100, "zone": "IT", "parcels": 1}},
+    {"label": "Division drops decimals", "edge": true, "note": "2001 / 2 is 1000, so only one kilo is charged per parcel", "values": {"grams": 2001, "zone": "LOCAL", "parcels": 2}},
+    {"label": "Zero parcels", "edge": true, "note": "the check allows 0, so the division fails", "values": {"grams": 500, "zone": "LOCAL", "parcels": 0}},
+    {"label": "Zero weight", "edge": true, "values": {"grams": 0, "zone": "LOCAL", "parcels": 1}},
+    {"label": "Price too large for int", "edge": true, "note": "the real price does not fit in an int, so it wraps around to a wrong amount", "values": {"grams": 20000000, "zone": "LOCAL", "parcels": 20000000}},
+    {"label": "No zone", "edge": true, "values": {"grams": 500, "zone": null, "parcels": 1}}
+  ]
+}
