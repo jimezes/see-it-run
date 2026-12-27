@@ -154,8 +154,8 @@ def main():
         patches = []
         for t in targets:
             owner, _, attr = t.rpartition(".")
-            if t.split(".")[0] in names:
-                continue  # a method of a parameter: make_args supplies it through replay()
+            if t.split(".")[0] in (*names, "self", "cls"):
+                continue  # a method of a parameter or of self: make_args supplies it through replay()
             patches.append(mock.patch.object(resolve(mod, owner) if owner else mod, attr, replay(t), create=True))
         code, final = inspect.unwrap(getattr(func, '__func__', func)).__code__, {}
 

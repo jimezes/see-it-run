@@ -148,6 +148,8 @@ def main():
             d["check"] = {"ok": False, "why": a.unchecked}
 
     esc = lambda s: s.replace("</script", "<\\/script").replace("<!--", "<\\!--")
+    if d.get("file"):
+        d["file"] = Path(d["file"]).name  # the page may be shared, so leave out the user's folders
     parts = {
         "__QA_TITLE__": (d["function"] + " · QA circuit").replace("&", "&amp;").replace("<", "&lt;"),
         "/*__QA_ENGINE__*/": esc((HERE / "engine.js").read_text(encoding="utf-8")),
